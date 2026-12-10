@@ -127,6 +127,10 @@ input[type=date]{min-height:44px}
 .kv{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}
 .kv:first-child{border-top:0}
 [hidden]{display:none!important}
+.smsbar{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);max-width:616px;margin:0 auto;z-index:9;background:var(--surface);border-radius:16px;box-shadow:0 6px 24px rgba(28,111,224,.25);display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;font-weight:600;font-size:15px}
+.smsbar span{flex:1}.smsbar button{padding:9px 14px}.smsbar #smsGo{background:var(--grad);color:#fff}.smsbar #smsX{background:none;color:var(--muted);padding:9px 8px}
+.smsq{margin:0 16px 12px;padding:10px 12px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);font-size:14px;white-space:pre-wrap;max-height:120px;overflow:auto}
+.steps{margin:0 16px 12px;padding-left:22px;font-size:14px}.steps li{margin-bottom:6px}
 .donut{display:block;width:min(260px,72vw);margin:6px auto;color:var(--text)}
 .lg{border-top:1px solid var(--line)}.lg:first-of-type{border-top:0}
 .lg summary{display:flex;align-items:center;gap:10px;padding:11px 0;cursor:pointer;list-style:none}
@@ -154,6 +158,7 @@ input[type=date]{min-height:44px}
 <input type="file" id="scanFile" accept="image/*" multiple hidden>
 <div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
+<div class="smsbar" id="smsBar" hidden><span>📩 Copied a bill message?</span><button id="smsGo">Check</button><button id="smsX" aria-label="Close">✕</button></div>
 
 <script>
 'use strict';
@@ -488,6 +493,11 @@ function vMore(){
     <div class="item" id="mIncome"><div class="grow"><div class="title">Monthly income</div>${+S.reimb?`<div class="small muted">Salary ${fmt(S.income)} + reimbursement ${fmt(S.reimb)}</div>`:''}</div><div class="num muted">${fmt(totalIncome())}</div></div>
     <div class="item" id="mIcsAll"><div class="grow"><div class="title">Add all due dates to Calendar</div><div class="small muted">Monthly reminders 3 days before and on the due day</div></div></div>
   </div>
+  <h2>Bills from messages</h2>
+  <div class="list">
+    <div class="item" id="mSmsSetup"><div class="grow"><div class="title">Set up bill messages</div><div class="small muted">Copy bill texts to CardTrack with an iPhone Shortcut</div></div></div>
+    <div class="item" id="mSmsPaste"><div class="grow"><div class="title">Paste a bill message</div><div class="small muted">Finds the biller, amount and due date, then asks before adding</div></div></div>
+  </div>
   <h2>Backup</h2>
   <div class="list">
     <div class="item" id="mExport"><div class="grow"><div class="title">Export backup</div><div class="small muted">Saves a file you can keep in iCloud Drive or Files</div></div></div>
@@ -784,6 +794,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#mCsv')) exportCsv();
   if(e.target.closest('#mCopy')) copyText(encodeBackup(S));
   if(e.target.closest('#mPaste')) pasteForm();
+  if(e.target.closest('#mSmsSetup')) smsSetup();
+  if(e.target.closest('#mSmsPaste')) smsPasteForm();
   if(e.target.closest('#mReset') && confirm('Erase all cards, expenses and budgets on this phone?') && confirm('Are you sure? This cannot be undone.')){
     S={version:1,income:0,cards:[],budgets:[],txns:[]}; save(); render(); toast('Erased'); }
 });
@@ -1012,38 +1024,44 @@ async function scanFiles(files){
   step(0);
 }
 const scanFile=f=>scanFiles([f]);
-function scanReview(url,pr,target,failed,q){
-  const multi=q&&q.n>1; const lastOne=!q||q.last;
+function scanReview(url,pr,target,failed,q,o={}){
+  const multi=q&&q.n>1; const lastOne=!q||q.last; const msg=!!o.msg;
   const opt=(v,l)=>`<option value="${v}" ${v===target?'selected':''}>${esc(l)}</option>`;
   const tb=target.startsWith('bill:')&&S.budgets.find(x=>x.id===target.slice(5)); const trk=!!(tb&&tb.tracker);
-  const missing=trk?[!pr.amount&&'amount',!pr.due&&!pr.bill&&'date'].filter(Boolean):[!pr.amount&&'amount',!pr.due&&'due date',!pr.bill&&'bill date'].filter(Boolean);
-  openSheet(`<h3>Add from screenshot${multi?` <span class="muted" style="font-weight:500">${q.i+1} of ${q.n}</span>`:''}</h3><img class="thumb" src="${url}" alt="">
+  const missing=trk?[!pr.amount&&'amount',!pr.due&&!pr.bill&&'date'].filter(Boolean):[!pr.amount&&'amount',!pr.due&&'due date',!pr.bill&&!msg&&'bill date'].filter(Boolean);
+  openSheet(`<h3>${msg?'Add this bill?':'Add from screenshot'}${multi?` <span class="muted" style="font-weight:500">${q.i+1} of ${q.n}</span>`:''}</h3>${url?`<img class="thumb" src="${url}" alt="">`:''}
+    ${msg?`<div class="smsq">${esc(pr.text)}</div>${o.notBill?'<div class="hint" style="color:var(--warn)">This message may not be a bill. Add it only if it is.</div>':''}`:''}
     <div class="hint">${failed?'I could not read the screenshot. Fill in the details below.':missing.length?`I could not find the ${missing.join(' and ')}. Please fill ${missing.length>1?'them':'it'} in, then tap Add.`:'Check what I found, fix anything that is wrong, then tap Add.'}</div>
     <label class="field"><span>Add to</span><select id="scTarget"><option value="">Choose a bill or card…</option>
       <optgroup label="Bills">${S.budgets.map(b=>opt('bill:'+b.id,b.name)).join('')}</optgroup>
-      <optgroup label="Cards">${S.cards.map(c=>opt('card:'+c.id,c.name)).join('')}</optgroup></select></label>
+      <optgroup label="Cards">${S.cards.map(c=>opt('card:'+c.id,c.name)).join('')}</optgroup>${msg?`<option value="new" ${target==='new'?'selected':''}>+ New bill…</option>`:''}</select></label>
+    ${msg?`<div id="scNew" hidden><label class="field"><span>New bill name</span><input id="scNName" value="${esc(o.name||'')}" placeholder="e.g. DEWA electricity bill"></label>
+    <label class="field"><span>Category</span><select id="scNCat">${CATS.map(c=>`<option ${c===(o.cat||'Bills')?'selected':''}>${c}</option>`).join('')}</select></label></div>`:''}
     <label class="field"><span>Amount (AED)</span><input id="scAmt" inputmode="decimal" value="${pr.amount??''}" style="font-weight:700"></label>
     <div class="grid2" id="scDates"><label class="field"><span>Bill date</span><input type="date" id="scBill" value="${pr.bill?iso(pr.bill):''}"></label>
     <label class="field"><span>Due date</span><input type="date" id="scDue" value="${pr.due?iso(pr.due):''}"></label></div>
     <div id="scTrack" hidden><div class="grid2"><label class="field"><span>Date</span><input type="date" id="scTDate" value="${iso(pr.due||pr.bill||today())}"></label>
     <label class="field"><span>Paid with</span><select id="scPay"><option value="">Cash / debit</option>${S.cards.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label></div></div>
     <div class="hint" id="scNote"></div>
-    ${pr.text?`<details class="hint"><summary>Text I read from the screenshot</summary><pre style="white-space:pre-wrap;font-size:12px;max-height:160px;overflow:auto">${esc(pr.text)}</pre></details>`:''}
-    <div class="actions"><button id="scCancel">${multi?(lastOne?'Skip':'Skip'):'Cancel'}</button><button class="btn-primary" id="scAdd">${multi&&!lastOne?'Add & next':'Add'}</button></div>`,
+    ${pr.text&&!msg?`<details class="hint"><summary>Text I read from the screenshot</summary><pre style="white-space:pre-wrap;font-size:12px;max-height:160px;overflow:auto">${esc(pr.text)}</pre></details>`:''}
+    <div class="actions"><button id="scCancel">${msg?'Ignore':multi?'Skip':'Cancel'}</button><button class="btn-primary" id="scAdd">${multi&&!lastOne?'Add & next':'Add'}</button></div>`,
   r=>{
     const isTrack=v=>{ const b=v.startsWith('bill:')&&S.budgets.find(x=>x.id===v.slice(5)); return !!(b&&b.tracker); };
     const note=()=>{ const v=r.querySelector('#scTarget').value; const tr=isTrack(v); r.querySelector('#scDates').hidden=tr; r.querySelector('#scTrack').hidden=!tr;
+      const nw=r.querySelector('#scNew'); if(nw) nw.hidden=v!=='new'; if(v==='new'){ r.querySelector('#scNote').textContent='This adds a new line to your bills.'; return; }
       if(tr){ r.querySelector('#scNote').textContent='This adds an entry for the month, so you can see how much you spend each month.'; return; }
       r.querySelector('#scNote').textContent = v.startsWith('card:')?'For a card, this sets what you owe and its due and statement days.':v.startsWith('bill:')?'This updates the bill amount, bill date and due date.':''; };
     r.querySelector('#scTarget').onchange=note; note();
-    r.querySelector('#scCancel').onclick=()=>{ URL.revokeObjectURL(url); if(multi&&!lastOne){ q.next(); } else closeSheet(); };
+    r.querySelector('#scCancel').onclick=()=>{ if(url) URL.revokeObjectURL(url); o.done?.(); if(multi&&!lastOne){ q.next(); } else closeSheet(); };
     r.querySelector('#scAdd').onclick=()=>{
       const v=r.querySelector('#scTarget').value; if(!v){ toast('Choose a bill or card'); return; }
       const amount=num(r.querySelector('#scAmt').value); if(amount<=0){ toast('Enter the amount'); return; }
       const bill=r.querySelector('#scBill').value||null, due=r.querySelector('#scDue').value||null;
-      const [kind,id]=v.split(':'); let focusId='';
-      if(kind==='bill'&&isTrack(v)){ const b=S.budgets.find(x=>x.id===id); const date=r.querySelector('#scTDate').value||iso(today()); const cardId=r.querySelector('#scPay').value||null;
-        const t={id:uid(),ts:Date.now(),type:'expense',amount,cat:b.cat,cardId,date,note:b.name+' (scanned)'}; applyTxn(t,1); S.txns.push(t);
+      let [kind,id]=v.split(':'); let focusId='';
+      if(v==='new'){ const name=r.querySelector('#scNName').value.trim(); if(!name){ toast('Enter a name for the bill'); return; }
+        const nb={id:uid(),name,amount:0,cat:r.querySelector('#scNCat').value,day:null,billDate:null,dueDate:null,billDay:null,dueDay:null}; S.budgets.push(nb); kind='bill'; id=nb.id; }
+      if(kind==='bill'&&isTrack('bill:'+id)){ const b=S.budgets.find(x=>x.id===id); const date=r.querySelector('#scTDate').value||iso(today()); const cardId=r.querySelector('#scPay').value||null;
+        const t={id:uid(),ts:Date.now(),type:'expense',amount,cat:b.cat,cardId,date,note:b.name+(msg?' (from message)':' (scanned)')}; applyTxn(t,1); S.txns.push(t);
         viewMonth=parseISO(date.slice(0,8)+'01'); tab='budget'; toast(`Added ${fmt(amount)} to ${b.name} for ${MONTHS[parseISO(date).getMonth()]}`); focusId='b:'+b.id;
       } else if(kind==='bill'){ const b=S.budgets.find(x=>x.id===id); if(!b) return;
         b.amount=amount; b.paid=false; delete b.prevAmount; if(bill) b.billDate=bill; if(due) b.dueDate=due;
@@ -1055,7 +1073,7 @@ function scanReview(url,pr,target,failed,q){
         if(bill){ c.statementDate=bill; c.statementDay=parseISO(bill).getDate(); }
         tab='cards'; toast('Updated '+c.name); focusId='c:'+c.id;
       }
-      save(); URL.revokeObjectURL(url);
+      save(); if(url) URL.revokeObjectURL(url); o.done?.();
       if(multi&&!lastOne){ toast('Added'); render(); q.next(); return; }
       closeSheet(); render(); window.scrollTo(0,0);
       // jump to what was just updated
@@ -1064,10 +1082,120 @@ function scanReview(url,pr,target,failed,q){
     };
   });
 }
+// ---------- bills from text messages ----------
+// iPhone web apps cannot read Messages. A Shortcuts automation copies a bill message (or opens #sms=<text>),
+// and CardTrack reads it, guesses the bill, and asks before adding anything.
+const SMS_KEY='cardtrack.sms';
+const smsCfg=()=>{ try{ return JSON.parse(localStorage.getItem(SMS_KEY))||{}; }catch(e){ return {}; } };
+const smsSet=o=>{ try{ localStorage.setItem(SMS_KEY,JSON.stringify({...smsCfg(),...o})); }catch(e){} };
+const smsHash=t=>{ let h=5381; t=t.replace(/\s+/g,' ').trim(); for(let i=0;i<t.length;i++) h=(h*33+t.charCodeAt(i))|0; return (h>>>0).toString(36); };
+const smsSeen=t=>(smsCfg().seen||[]).includes(smsHash(t));
+const smsMark=t=>{ const seen=(smsCfg().seen||[]).filter(h=>h!==smsHash(t)); seen.push(smsHash(t)); smsSet({seen:seen.slice(-60)}); };
+const SMS_BILLERS=[[/\bdewa\b/i,'DEWA electricity bill','Electricity'],[/\bsewa\b/i,'SEWA bill','Electricity'],[/\baddc\b|\baadc\b|\btaqa\b/i,'Electricity & water bill','Electricity'],[/\bfewa\b|etihad\s*water/i,'Etihad WE bill','Electricity'],
+  [/empower|tabreed|district\s*cooling|\bcooling\b/i,'District cooling bill','Bills'],[/lootah|sarooj|\blpg\b|\bgas\b/i,'Gas bill','Gas'],[/etisalat|\be&\s|\beand\b/i,'Etisalat bill','Phone'],[/\bdu\b/i,'du bill','Phone'],
+  [/\bsalik\b/i,'Salik','Transport'],[/\brta\b|parking|fines?\b/i,'RTA','Transport'],[/\bejari\b|\brent\b|cheque/i,'Rent','Rent'],[/insurance|policy/i,'Insurance','Bills']];
+const SMS_CUR=/(?:aed|dhs?\.?|د\.إ)\s*:?\s*(\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)|(\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)\s*(?:aed|dhs?\b|د\.إ)/gi;
+const SMS_PAID=/thank\s*you\s*for\s*(your\s*)?payment|payment\s*(of\s*\S+\s*\S*\s*)?(has\s*been\s*)?(received|successful|credited)|has\s*been\s*paid|successfully\s*paid|we\s*received|refund/i;
+const SMS_BILLY=/\bbill\b|\bdue\b|payable|outstanding|statement|invoice|amount\s*due|pay\s*(by|before)|renewal|unpaid|overdue/i;
+function parseSms(raw){
+  const text=toAscii(String(raw)).replace(/ /g,' ').trim();
+  // one sentence per line so the screenshot reader's label rules work on a one-line message
+  const lined=text.replace(/([.;!])\s+(?=\S)/g,'$1\n').replace(/,\s+(?=[A-Za-z])/g,',\n');
+  const pr=parseBill(lined); pr.text=text;
+  // prefer an amount written with AED, from the sentence that names the total or the bill
+  const sents=lined.split('\n'); const cands=[];
+  sents.forEach((l,i)=>{ SMS_CUR.lastIndex=0; let m; while((m=SMS_CUR.exec(l))){ const v=parseFloat((m[1]||m[2]).replace(/,/g,'')); if(!(v>0)) continue;
+    let sc=0; const before=l.slice(0,m.index);
+    if(/total\s*(amount\s*)?due|total\s*outstanding|statement\s*balance/i.test(l)) sc+=6;
+    if(/amount\s*due|bill(ed)?\s*amount|\bbill\b|\bdue\b|payable|outstanding|invoice|\btotal\b/i.test(l)) sc+=3;
+    if(/min(imum)?\b[^.\d]*$/i.test(before)||/available|limit|balance\s*available|reward|points|cashback|spent|purchase/i.test(before.slice(-40))) sc-=8;
+    cands.push({v,sc,i}); } });
+  if(cands.length){ cands.sort((a,b)=>b.sc-a.sc||a.i-b.i); if(cands[0].sc>=0) pr.amount=cands[0].v; }
+  // a date with no due word is only kept when the message talks about a due date
+  if(pr.due&&!/due|pay\s*(by|before)|last\s*date|before|by\s/i.test(text)) { if(!pr.bill) pr.bill=pr.due; pr.due=null; }
+  const hit=SMS_BILLERS.find(([re])=>re.test(text));
+  pr.name=hit?hit[1]:''; pr.cat=hit?hit[2]:'Bills';
+  pr.isBill=SMS_BILLY.test(text)&&!SMS_PAID.test(text)&&pr.amount!=null;
+  return pr;
+}
+function smsReview(raw,{quiet}={}){
+  raw=String(raw||'').trim(); if(!raw){ toast('No message found'); return; }
+  if(smsSeen(raw)){ toast('You already handled this message'); return; }
+  const pr=parseSms(raw);
+  if(!pr.isBill&&quiet){ toast(SMS_PAID.test(raw)?'That message is a payment, not a bill':'That message does not look like a bill'); return; }
+  let target=guessTarget(raw,pr.amount);
+  if(!target&&pr.name) target='new';
+  closeSheet(); smsBar(false);
+  scanReview(null,pr,target,false,null,{msg:true,notBill:!pr.isBill,name:pr.name,cat:pr.cat,done:()=>smsMark(raw)});
+}
+// opened by the Shortcut as index.html#sms=<message>
+function importSms(){
+  if(!location.hash.startsWith('#sms=')) return false;
+  let t=location.hash.slice(5); try{ t=decodeURIComponent(t.replace(/\+/g,' ')); }catch(e){}
+  history.replaceState(null,'',location.pathname+location.search);
+  smsReview(t); return true;
+}
+function smsFromClipboard(){
+  (navigator.clipboard&&navigator.clipboard.readText?navigator.clipboard.readText():Promise.reject())
+    .then(t=>{ if(!t.trim()){ toast('Nothing copied yet'); return; } smsReview(t,{quiet:true}); })
+    .catch(()=>smsPasteForm());
+}
+function smsPasteForm(){
+  openSheet(`<h3>Paste a bill message</h3>
+    <label class="field"><textarea id="smText" rows="5" placeholder="e.g. Your DEWA bill of AED 412.50 is due on 28/12/2026"></textarea></label>
+    <div class="hint">In Messages, press and hold the bill message, tap <b>Copy</b>, then come back and paste it here.</div>
+    <div class="actions"><button id="smClip">Paste from clipboard</button></div>
+    <div class="actions"><button id="smCancel">Cancel</button><button class="btn-primary" id="smGo">Check message</button></div>`,
+  r=>{ r.querySelector('#smCancel').onclick=closeSheet;
+    r.querySelector('#smClip').onclick=()=>{ (navigator.clipboard?navigator.clipboard.readText():Promise.reject())
+      .then(t=>{ r.querySelector('#smText').value=t; if(!t.trim()) toast('Clipboard is empty'); }).catch(()=>toast('Press and hold in the box, then tap Paste')); };
+    r.querySelector('#smGo').onclick=()=>{ const t=r.querySelector('#smText').value; if(!t.trim()){ toast('Paste the message first'); return; } smsReview(t); }; });
+}
+function smsSetup(){
+  const base=location.origin+location.pathname;
+  if(smsCfg().on===undefined) smsSet({on:true});
+  const on=smsCfg().on!==false;
+  openSheet(`<h3>Bills from text messages</h3>
+    <div class="hint">Apple does not let any free or web app read your Messages. Instead, the iPhone <b>Shortcuts</b> app can copy each bill message for CardTrack. Then CardTrack asks <b>Add this bill?</b> before it changes anything. Set it up once:</div>
+    <ol class="steps">
+      <li>Open the <b>Shortcuts</b> app and tap <b>Automation</b> at the bottom.</li>
+      <li>Tap <b>+</b> (or <b>New Automation</b>), then choose <b>Message</b>.</li>
+      <li>Tap <b>Message Contains</b> and type <b>AED</b>. Leave Sender as Anyone.</li>
+      <li>Choose <b>Run Immediately</b> and turn off <b>Notify When Run</b>. Tap <b>Next</b>, then <b>New Blank Automation</b>.</li>
+      <li>Tap <b>Add Action</b>, search <b>Copy to Clipboard</b> and add it. Tap its blue word and choose <b>Shortcut Input</b>, then tap it again and pick <b>Content</b> (the message text).</li>
+      <li>Add the action <b>Show Notification</b> and type: <i>Bill message copied. Open CardTrack to add it.</i> Tap <b>Done</b>.</li>
+    </ol>
+    <div class="hint"><b>Permissions to allow</b> (iPhone asks the first time):</div>
+    <ul class="steps">
+      <li>If Shortcuts asks to allow notifications, tap <b>Allow</b>. If you missed it: <b>Settings → Notifications → Shortcuts → Allow Notifications</b>.</li>
+      <li>If the automation asks to run or to use the clipboard, choose <b>Always Allow</b>.</li>
+      <li>When CardTrack shows <b>Paste</b> after you tap <b>Check</b>, tap <b>Paste</b>. iPhone asks each time, which keeps your clipboard private.</li>
+    </ul>
+    <div class="hint">When a bill message arrives, you get that notification. Open CardTrack and tap <b>Check</b> on the bar at the top. iPhone shows a small <b>Paste</b> button. Tap it and the <b>Add this bill?</b> popup appears with the biller, amount and dates filled in.</div>
+    <label class="field" style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="smOn" style="width:auto" ${on?'checked':''}><span style="margin:0">Show the <b>Check copied message</b> bar when I open CardTrack</span></label>
+    <details class="hint"><summary>Using CardTrack in Safari instead of the Home Screen?</summary>
+      <div style="margin-top:6px">In step 5, use these actions instead so the popup opens by itself: <b>URL Encode</b> (Shortcut Input), then <b>Text</b> with the link below followed by the <i>URL Encoded Text</i>, then <b>Open URLs</b>. The Home Screen app keeps its own data, so this only works if you use CardTrack in Safari.</div>
+      <label class="field" style="margin:8px 0 0"><textarea id="smLink" rows="2" readonly>${esc(base)}#sms=</textarea></label></details>
+    <div class="actions"><button id="smTry">Try it: paste a message</button></div>
+    <div class="actions"><button class="btn-primary" id="smDone">Done</button></div>`,
+  r=>{ r.querySelector('#smOn').onchange=e=>smsSet({on:e.target.checked});
+    r.querySelector('#smTry').onclick=smsPasteForm; r.querySelector('#smDone').onclick=closeSheet; });
+}
+// the bar shows for a short while each time CardTrack is opened, so a copied bill is one tap away
+let smsBarT;
+function smsBar(show){
+  const b=$('#smsBar'); clearTimeout(smsBarT); b.hidden=!show;
+  if(show) smsBarT=setTimeout(()=>b.hidden=true,15000);
+}
+function smsOnOpen(){ if(smsCfg().on===true&&!$('#sheetBg').classList.contains('open')) smsBar(true); }
+$('#smsGo').onclick=()=>{ smsBar(false); smsFromClipboard(); };
+$('#smsX').onclick=()=>smsBar(false);
+window.addEventListener('hashchange',importSms);
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ if(!importSms()) smsOnOpen(); } });
 $('#scanBtn').onclick=()=>$('#scanFile').click();
 $('#scanFile').onchange=e=>{ const f=[...e.target.files]; e.target.value=''; if(f.length) scanFiles(f); };
 
-load(); render(); importFromLink();
+load(); render(); importFromLink(); if(!importSms()) smsOnOpen();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
