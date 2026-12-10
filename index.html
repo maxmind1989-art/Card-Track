@@ -122,6 +122,7 @@ input[type=date]{min-height:44px}
 .chips button{padding:7px 12px;font-size:14px;border-radius:999px}
 .chips button.on{background:var(--grad);color:#fff}
 .hint{margin:0 16px 12px;font-size:13px;color:var(--muted)}
+.dua{display:block;width:calc(100% - 32px);height:auto;margin:6px 16px 14px;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
 .kv{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}
@@ -326,8 +327,6 @@ function vHome(){
   const out = spent + cardPays;
   const left = totalIncome() - out;
   const util = limit ? owed/limit*100 : 0;
-  const upcoming = S.cards.map(c=>({c,st:dueStatus(c)})).filter(x=>x.st.due && x.c.balance>0)
-    .sort((a,b)=>a.st.due-b.st.due).slice(0,5);
   return `
   <div class="card hero" id="heroOwed" role="button">
     <span class="chev">Details ›</span>
@@ -348,13 +347,7 @@ function vHome(){
       <div class="sline">Owed${c.stmtAmount?` · Statement ${fmt(c.stmtAmount)}`:''}</div>
       <div class="sfoot"><span class="sdays${!st.paid&&n!==null&&n<=3?' hot':''}">${daysTxt}</span><span class="sdue">${st.due?dfull(st.due):''}</span></div>
     </div>`;}).join('')||'<div class="list" style="margin:0"><div class="empty">Add a card to see it here.</div></div>'}</div>
-  <h2>Upcoming card payments</h2>
-  ${upcoming.length?`<div class="list">${upcoming.map(({c,st})=>`
-    <div class="item" data-card="${c.id}">
-      <div class="dot" style="background:${c.color}">${esc(initials(c.name))}</div>
-      <div class="grow"><div class="title">${esc(c.name)}</div><div class="small muted">${dfull(st.due)} · ${payModeText(c)}</div></div>
-      <span class="pill ${st.cls}">${st.label}</span>
-    </div>`).join('')}</div>`:`<div class="list"><div class="empty">No payments coming up.</div></div>`}
+  <img class="dua" src="dua.jpg" alt="Dua: O Allah, suffice me with what You have allowed instead of what You have forbidden" width="393" height="345">
   ${plannedCard?`<div class="hint">Fixed installments: ${fmt(plannedCard)} every month.</div>`:''}
   <h2>Recent</h2>
   ${txnList(S.txns.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts).slice(0,6))}
