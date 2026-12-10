@@ -5,23 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="CardTrack">
-<meta name="theme-color" content="#eaf6f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1d1b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0a090c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>CardTrack</title>
 <style>
 :root{
-  --bg:#eaf6f3;--bg2:#e6efff;--grad:linear-gradient(135deg,#0fa86f 0%,#1c6fe0 100%);--surface:#fff;--surface2:#eef0f3;--text:#14161a;--muted:#6b7280;--line:#e3e6ea;
-  --accent:#0b8a6a;--accent-ink:#fff;--danger:#c0362c;--warn:#b86e00;--ok:#0a7d5a;
-  --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
-}
-@media (prefers-color-scheme: dark){
-  :root{--bg:#0b1d1b;--bg2:#0b1a30;--grad:linear-gradient(135deg,#12a672 0%,#2b6fe0 100%);--surface:#1a1c20;--surface2:#24272c;--text:#eef0f3;--muted:#9aa1ab;--line:#2c3036;
-    --accent:#2fbf8c;--accent-ink:#06261b;--danger:#ff6b5e;--warn:#f0a83a;--ok:#2fbf8c;--shadow:none}
+  color-scheme:dark;
+  --bg:#0a090c;--bg2:#0a090c;--grad:linear-gradient(90deg,#d8344c 0%,#ff7a5c 100%);--surface:rgba(255,255,255,.055);--surface2:rgba(255,255,255,.09);--solid:#161419;--text:#f5f5f7;--muted:#a09ea8;--line:rgba(255,255,255,.09);
+  --accent:#fff;--accent-ink:#0a090c;--danger:#ff6b6b;--warn:#ffb547;--ok:#45d99b;--glow:#7a1426;
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 8px 24px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg) linear-gradient(160deg,var(--bg) 0%,var(--bg2) 100%) fixed;color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
@@ -139,6 +135,61 @@ input[type=date]{min-height:44px}
 .lg summary i{width:14px;height:14px;border-radius:5px;flex:none}
 .lg .lgn{flex:1;min-width:0;font-weight:600}.lg .lgp{font-size:13px;font-weight:700;color:#6b7280;min-width:34px;text-align:right}.lg .lga{min-width:86px;text-align:right}
 .lg[open] summary{padding-bottom:4px}
+/* ===== Dark banking theme ===== */
+html{background:#0a090c}
+html,body{background:radial-gradient(130% 55% at 85% -8%,rgba(150,24,44,.55) 0%,rgba(90,14,30,.28) 38%,transparent 70%),radial-gradient(90% 40% at 0% 0%,rgba(110,18,36,.35) 0%,transparent 65%),#0a090c fixed;background-attachment:fixed}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+h1{background:none;color:var(--text);-webkit-text-fill-color:currentColor;font-weight:700;letter-spacing:-.025em}
+h2{color:var(--muted);letter-spacing:.04em;font-weight:500;text-transform:none;font-size:15px}
+.card,.list,.bitem,.smsq{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.card,.list{border-radius:20px}.bitem{border-radius:20px}
+.big,.bband .amt,.samt{font-weight:600;letter-spacing:-.03em}
+.big{font-size:34px}
+.bar,.prog{background:rgba(255,255,255,.08)}
+.dot{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 4px 10px rgba(0,0,0,.35);border-radius:12px}
+.pill{background:rgba(255,255,255,.08);color:var(--muted);border:1px solid var(--line)}
+.pill.ok{background:rgba(69,217,155,.12);border-color:rgba(69,217,155,.25)}.pill.warn{background:rgba(255,181,71,.12);border-color:rgba(255,181,71,.25)}.pill.danger{background:rgba(255,107,107,.14);border-color:rgba(255,107,107,.3)}
+.hero{background:linear-gradient(150deg,rgba(150,26,48,.55) 0%,rgba(40,14,22,.7) 45%,rgba(20,18,24,.9) 100%);border:1px solid rgba(255,255,255,.1);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.hero .muted{color:rgba(255,255,255,.7)}.hero .bar{background:rgba(255,255,255,.14)}.hero .bar>i{background:linear-gradient(90deg,#fff,#ffd0d6)}
+.hero .chev{background:#fff;color:#0a090c}
+.slide{border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.sbadge{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.2)}
+.sdays.hot{background:#fff;color:#c4283f}
+.bband{background:transparent;padding-bottom:70px}
+.bband .lbl{color:var(--muted);opacity:1}
+.mpill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
+.bplus{background:#fff;color:#0a090c}
+.tiles{background:transparent;padding:0;gap:1px;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4);border:1px solid var(--line);background:var(--line)}
+.tile{background:#141217;border-radius:0;flex-direction:column;align-items:flex-start;gap:10px;padding:16px 14px;min-height:118px}
+.tile .t{color:var(--muted)}.tile .v{font-weight:700}
+.ic{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.1)}
+.tot{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line)}
+@keyframes flash{0%,60%{box-shadow:0 0 0 2px #fff,0 6px 24px rgba(216,52,76,.5)}100%{box-shadow:var(--shadow)}}
+.hrow.sel{background:rgba(255,255,255,.08)}
+button,.btn{background:rgba(255,255,255,.08);color:var(--text);border-radius:999px}
+.btn-primary,.chips button.on,.smsbar #smsGo{background:#fff;color:#0a090c}
+.btn-danger{background:transparent}
+.btn-round{background:#fff;color:#0a090c;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.scan{background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 6px rgba(255,255,255,.06);bottom:calc(96px + env(safe-area-inset-bottom))}
+.scan svg{stroke:#0a090c}
+.seg button{background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.chips button{background:rgba(255,255,255,.06);border:1px solid var(--line)}
+nav{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 6px);max-width:616px;margin:0 auto;padding:6px;border:1px solid rgba(255,255,255,.1);border-radius:26px;background:rgba(24,22,27,.82);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 10px 30px rgba(0,0,0,.55);gap:2px}
+nav button{border-radius:20px;padding:7px 0 6px;color:#8d8b94;background:none}
+nav button.on{color:#fff;background:rgba(255,255,255,.1)}
+.sheet-bg{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.sheet{background:radial-gradient(120% 40% at 90% 0%,rgba(120,20,38,.35),transparent 70%),#121014;border:1px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0}
+.sheet h3{font-weight:700;letter-spacing:-.02em}
+input,select,textarea{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--text);border-radius:14px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.09)}
+input::placeholder,textarea::placeholder{color:#6f6d76}
+select option{background:#161419;color:#f5f5f7}
+input[type=checkbox]{accent-color:#e0384f}
+.dua{box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12)}
+.toast{background:#fff;color:#0a090c;box-shadow:0 8px 24px rgba(0,0,0,.5);bottom:calc(100px + env(safe-area-inset-bottom))}
+.smsbar{background:rgba(28,25,31,.92);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.lg .lgp{color:var(--muted)}
+.lg summary i{box-shadow:0 0 0 1px rgba(255,255,255,.15)}
 </style>
 </head>
 <body>
@@ -347,7 +398,7 @@ function vHome(){
     const n=st.due?daysBetween(today(),st.due):null;
     const daysTxt=n===null?'No due date':n===0?'Due today':n===1?'1 day left':n+' days left';
     const badge=c.balance<=0?'Nothing owed':st.paid?'Paid':'';
-    return `<div class="slide" data-card="${c.id}" style="background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(0,0,0,.22)),${c.color}">
+    return `<div class="slide" data-card="${c.id}" style="background:linear-gradient(150deg,rgba(255,255,255,.16) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.6) 100%),${c.color}">
       <div class="row"><b style="font-size:17px">${esc(c.name)}</b>${badge?`<span class="sbadge">${badge}</span>`:''}</div>
       <div class="samt num">${fmt(amt)}</div>
       <div class="sline">Owed${c.stmtAmount?` · Statement ${fmt(c.stmtAmount)}`:''}</div>
@@ -438,7 +489,7 @@ function vSpend(){
     off+=len; });
   const donut=spent?`<svg viewBox="0 0 200 200" class="donut" role="img" aria-label="Spending by category">${arcs}${lbls}
       <text x="100" y="98" text-anchor="middle" font-size="${fmt(spent).length>11?15:17}" font-weight="800" fill="currentColor">${fmt(spent).replace('AED ','')}</text>
-      <text x="100" y="116" text-anchor="middle" font-size="11" fill="#6b7280">AED spent</text></svg>`
+      <text x="100" y="116" text-anchor="middle" font-size="11" fill="#a09ea8">AED spent</text></svg>`
     :`<div class="muted" style="text-align:center;padding:36px 0">No expenses in ${MONTHS[viewMonth.getMonth()]} yet.<br>Tap + or the scan button to add one.</div>`;
   const legend=rows.map(r=>`<details class="lg"><summary><i style="background:${r.col}"></i><span class="lgn">${esc(r.cat)}<span class="muted small"> · ${r.items.length} ${r.items.length===1?'entry':'entries'}</span></span><span class="lgp">${r.pct<1?'<1':Math.round(r.pct)}%</span><b class="num lga">${fmt(r.sum)}</b></summary>
       ${r.items.map(t=>`<div class="kv" data-txn="${t.id}" style="cursor:pointer"><span class="muted small">${t.date.slice(8)} ${MONTHS[+t.date.slice(5,7)-1]}${t.note?' · '+esc(t.note):''}</span><span class="num">${fmt(t.amount)}</span></div>`).join('')}</details>`).join('');
@@ -700,7 +751,7 @@ function entriesSlides(cat,mk=monthKey(viewMonth)){
   const list=S.txns.filter(t=>t.type==='expense'&&t.cat===cat&&t.date.slice(0,7)===mk).sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts);
   const total=list.reduce((a,t)=>a+t.amount,0);
   return `<div id="entBox"><div class="plan-h" style="margin:6px 16px 6px"><h2 style="margin:0">${MONTHS[md.getMonth()]} ${md.getFullYear()} entries</h2><span class="tot">${fmt(total)}</span></div>
-  ${list.length?`<div class="slides">${list.map(t=>{ const c=S.cards.find(x=>x.id===t.cardId); return `<div class="slide sm" data-ent="${t.id}" style="background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(0,0,0,.2)),${(CAT_ICON[cat]||[0,'#e8662a'])[1]}">
+  ${list.length?`<div class="slides">${list.map(t=>{ const c=S.cards.find(x=>x.id===t.cardId); return `<div class="slide sm" data-ent="${t.id}" style="background:linear-gradient(150deg,rgba(255,255,255,.16) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.6) 100%),${(CAT_ICON[cat]||[0,'#e8662a'])[1]}">
     <div class="sdue" style="font-size:14px;font-weight:700">${dfull(parseISO(t.date))}</div>
     <div class="samt num" style="font-size:24px;margin-top:6px">${fmt(t.amount)}</div>
     <div class="sline">${esc(c?c.name:'Cash / debit')}</div></div>`; }).join('')}</div>`:'<div class="hint">No entries this month yet. Scan a receipt to add one.</div>'}</div>`;
