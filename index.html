@@ -190,6 +190,73 @@ input[type=checkbox]{accent-color:#e0384f}
 .smsbar{background:rgba(28,25,31,.92);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 .lg .lgp{color:var(--muted)}
 .lg summary i{box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+/* ===== Due soon, alerts, charts, payoff, lock ===== */
+.drow{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+.drow:first-of-type{border-top:0}
+.drow .grow{flex:1;min-width:0}.drow .title{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cdot{width:12px;height:12px;border-radius:4px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.days{min-width:62px;text-align:center;font-size:12.5px;font-weight:700;padding:5px 8px;border-radius:999px;border:1px solid}
+.days.r{color:var(--danger);background:rgba(255,107,107,.13);border-color:rgba(255,107,107,.3)}
+.days.a{color:var(--warn);background:rgba(255,181,71,.12);border-color:rgba(255,181,71,.28)}
+.days.g{color:var(--ok);background:rgba(69,217,155,.11);border-color:rgba(69,217,155,.25)}
+.alert{display:flex;align-items:center;gap:12px;margin:0 16px 10px;padding:12px 14px;border-radius:18px;border:1px solid rgba(255,181,71,.3);background:linear-gradient(135deg,rgba(255,181,71,.14),rgba(255,181,71,.04));font-size:14px}
+.alert.r{border-color:rgba(255,107,107,.35);background:linear-gradient(135deg,rgba(255,107,107,.16),rgba(255,107,107,.04))}
+.alert.n{border-color:var(--line);background:var(--surface)}
+.alert .grow{flex:1;min-width:0}.alert b{font-weight:700}
+.alert .x{background:none;color:var(--muted);padding:6px 8px;font-size:15px}
+.alert .go{padding:8px 14px;font-size:14px;background:#fff;color:#0a090c}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 16px 10px}
+.links button{border-radius:18px;padding:12px;text-align:left;background:var(--surface);border:1px solid var(--line);font-size:14px;line-height:1.25}
+.links button small{display:block;color:var(--muted);font-weight:500;margin-top:2px}
+.cmp{display:grid;grid-template-columns:92px 1fr;gap:4px 10px;align-items:center;font-size:13px}
+.cmp .cl{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp .bars{display:flex;flex-direction:column;gap:3px;padding:5px 0}
+.cmp .b{height:9px;border-radius:5px;min-width:2px}
+.cmp .b.now{background:linear-gradient(90deg,#e5354f,#ff7a5c)}.cmp .b.prev{background:rgba(255,255,255,.22)}
+.keyrow{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:2px 0 8px}.keyrow i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.qamt{font-size:40px;font-weight:600;text-align:center;border:0;background:transparent!important;letter-spacing:-.03em;padding:4px 0}
+.qamt:focus{background:transparent!important}
+.cardchips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}.cardchips::-webkit-scrollbar{display:none}
+.cardchips button{flex:none;padding:8px 12px;font-size:14px;display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+.cardchips button.on{background:#fff;color:#0a090c}
+.cardchips .cdot{width:10px;height:10px}
+.ctile{position:relative;margin:0 16px 12px;border-radius:22px;padding:16px;color:#fff;min-height:132px;display:flex;flex-direction:column;gap:2px;cursor:pointer;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 26px rgba(0,0,0,.45);overflow:hidden}
+.ctile::after{content:"";position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.ctile .chip{width:30px;height:22px;border-radius:5px;background:linear-gradient(135deg,#f6e6a8,#c9a94e);opacity:.85}
+.ctile .bal{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-top:8px}
+.ctile .bar{background:rgba(255,255,255,.2)}.ctile .bar>i{background:#fff}.ctile .bar.danger>i{background:#ffb4b4}
+.ctile .warnline{margin-top:8px;font-size:13px;font-weight:600;background:rgba(0,0,0,.3);border-radius:10px;padding:6px 10px}
+.ctile.hot{box-shadow:0 0 0 2px rgba(255,107,107,.75),0 10px 26px rgba(0,0,0,.45)}
+.ctile .sbadge{position:relative;z-index:1}
+.seg3{display:flex;gap:6px;margin:0 16px 12px}.seg3 button{flex:1;padding:9px 6px;font-size:13px;border:1px solid var(--line)}.seg3 button.on{background:#fff;color:#0a090c}
+.plan-step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.plan-step:first-child{border-top:0}
+.plan-step .n{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}
+.est{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--warn);border:1px solid rgba(255,181,71,.35);border-radius:999px;padding:2px 8px}
+#lock{position:fixed;inset:0;z-index:50;background:radial-gradient(130% 55% at 85% -8%,rgba(150,24,44,.6),transparent 70%),#0a090c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:env(safe-area-inset-top) 24px env(safe-area-inset-bottom)}
+#lock .lt{font-size:22px;font-weight:700}#lock .ls{color:var(--muted);font-size:14px;min-height:20px;text-align:center}
+.pdots{display:flex;gap:14px;margin:6px 0 10px}.pdots i{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6)}.pdots i.f{background:#fff;border-color:#fff}
+.pdots.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.keypad{display:grid;grid-template-columns:repeat(3,72px);gap:14px}
+.keypad button{width:72px;height:72px;border-radius:50%;font-size:28px;font-weight:500;background:rgba(255,255,255,.1);padding:0}
+.keypad button.ghost{background:none;font-size:15px}
+/* motion */
+@media (prefers-reduced-motion:no-preference){
+  .anim>*{animation:rise .42s cubic-bezier(.2,.8,.2,1) both}
+  .anim>*:nth-child(2){animation-delay:.03s}.anim>*:nth-child(3){animation-delay:.06s}.anim>*:nth-child(4){animation-delay:.09s}.anim>*:nth-child(5){animation-delay:.12s}.anim>*:nth-child(6){animation-delay:.15s}.anim>*:nth-child(n+7){animation-delay:.18s}
+  .anim .bar>i,.anim .cmp .b{animation:grow .7s .15s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+  .anim .donut circle{animation:fadein .6s .1s both}
+  .sheet-bg.open{animation:fadein .2s ease-out}
+  .sheet-bg.open .sheet{animation:sheetup .34s cubic-bezier(.2,.9,.25,1)}
+  .toast{transition:opacity .2s,transform .25s cubic-bezier(.2,.9,.25,1);transform:translate(-50%,12px)}.toast.show{transform:translate(-50%,0)}
+  button,.slide,.ctile,.item,.bitem,.drow{transition:transform .12s ease,background-color .2s}
+  button:active,.slide:active,.ctile:active,.bitem:active{transform:scale(.97)}
+  #lock{animation:fadein .2s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes sheetup{from{transform:translateY(100%)}to{transform:none}}
 </style>
 </head>
 <body>
@@ -210,6 +277,7 @@ input[type=checkbox]{accent-color:#e0384f}
 <input type="file" id="scanFile" accept="image/*" multiple hidden>
 <div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
+<div id="lock" hidden></div>
 <div class="smsbar" id="smsBar" hidden><span>📩 Copied a bill message?</span><button id="smsGo">Check</button><button id="smsX" aria-label="Close">✕</button></div>
 
 <script>
@@ -336,6 +404,41 @@ function payModeText(c){
 }
 function monthTxns(mk, type='expense'){ return S.txns.filter(t=>t.type===type && t.date.slice(0,7)===mk); }
 
+// Phone-only settings kept outside the backup: last backup date, app lock, quick-add memory
+const META_KEY='cardtrack.meta';
+function meta(){ try{ return JSON.parse(localStorage.getItem(META_KEY))||{}; }catch(e){ return {}; } }
+function setMeta(p){ localStorage.setItem(META_KEY, JSON.stringify({...meta(),...p})); }
+
+// Usual minimum payment in the UAE: 5% of the balance or AED 100, whichever is higher
+function minPay(c){
+  const bal=+c.balance||0; if(bal<=0) return 0;
+  if(c.payMode==='installment'&&+c.installment>0) return Math.min(+c.installment,bal);
+  return Math.min(bal, Math.max(bal*0.05, 100));
+}
+// What to pay on the next due date
+function dueAmount(c){
+  if(c.payMode==='installment'&&+c.installment>0) return Math.min(+c.installment,+c.balance||0);
+  if(c.payMode==='min') return minPay(c);
+  return +c.stmtAmount||+c.balance||0;
+}
+// Unpaid card and bill payments, soonest first
+function upcoming(){
+  const t0=today(), list=[];
+  S.cards.forEach(c=>{ const st=dueStatus(c); if(!st.due||!(+c.balance>0)||st.paid) return;
+    list.push({kind:'card',id:c.id,name:c.name,color:c.color,due:st.due,days:daysBetween(t0,st.due),amount:dueAmount(c),min:c.payMode==='min'}); });
+  S.budgets.forEach(b=>{ if(b.simple||b.tracker||b.paid) return;
+    let due=null; const cy=billCycle(b); if(cy) due=cy.due; else if(b.day) due=nextDue({dueDay:b.day});
+    if(!due) return;
+    list.push({kind:'bill',id:b.id,name:b.name,color:(CAT_ICON[b.cat]||CAT_ICON.Other)[1],due,days:daysBetween(t0,due),amount:+b.amount||0}); });
+  return list.sort((a,b)=>a.due-b.due);
+}
+const daysCls = n => n<=3?'r':n<=7?'a':'g';
+const daysTxt = n => n===0?'Today':n===1?'Tomorrow':n+' days';
+// Utilisation: how much to pay to bring a card under 30% of its limit
+function util(c){ return +c.limit>0 ? (+c.balance||0)/c.limit*100 : null; }
+function toUnder30(c){ return Math.max(0, Math.ceil((+c.balance||0) - c.limit*0.3)); }
+const hotCards = () => S.cards.filter(c=>util(c)>70);
+
 // ---------- views ----------
 let tab='home', viewMonth=new Date(); viewMonth.setDate(1);
 
@@ -384,7 +487,12 @@ function vHome(){
   const out = spent + cardPays;
   const left = totalIncome() - out;
   const util = limit ? owed/limit*100 : 0;
-  return `
+  const up=upcoming(), soon=up.slice(0,3), urgent=up.filter(u=>u.days<=3), m=meta(), hot=hotCards();
+  const remind = urgent.length && m.remDismiss!==iso(today()) ? `<div class="alert r" id="remBanner"><span style="font-size:20px">⏰</span><div class="grow"><b>${esc(urgent[0].name)}</b> due ${urgent[0].days===0?'today':urgent[0].days===1?'tomorrow':'in '+urgent[0].days+' days'} · ${fmt(urgent[0].amount)}${urgent.length>1?`<div class="small muted">+ ${urgent.length-1} more due in the next 3 days</div>`:''}</div><button class="x" id="remX" aria-label="Hide until tomorrow">✕</button></div>` : '';
+  const hasData = S.cards.length||S.txns.length||S.budgets.length;
+  const bAge = m.lastBackup ? daysBetween(parseISO(m.lastBackup), today()) : null;
+  const backupNag = hasData && (bAge===null||bAge>=14) && m.bakSnooze!==iso(today()) ? `<div class="alert n" id="bakBanner"><span style="font-size:20px">💾</span><div class="grow"><b>${bAge===null?'No backup yet':'Last backup '+bAge+' days ago'}</b><div class="small muted">Your data lives only on this phone</div></div><button class="go" id="bakNow">Back up</button><button class="x" id="bakX" aria-label="Remind me tomorrow">✕</button></div>` : '';
+  return `${remind}${backupNag}
   <div class="card hero" id="heroOwed" role="button">
     <span class="chev">Details ›</span>
     <div class="muted small">Total owed on cards</div>
@@ -392,6 +500,9 @@ function vHome(){
     ${limit?`<div class="bar ${util>70?'danger':util>40?'warn':''}"><i style="width:${Math.min(util,100)}%"></i></div>
     <div class="row small muted" style="margin-top:6px"><span>${util.toFixed(0)}% of ${fmt(limit)} limits used</span><span>${S.cards.length} cards</span></div>`:''}
   </div>
+  ${soon.length?`<div class="card"><div class="row" style="margin-bottom:4px"><span class="muted small">Due soon</span><span class="muted small">${up.length>3?`${up.length} unpaid`:''}</span></div>
+    ${soon.map(u=>`<div class="drow" data-${u.kind==='card'?'card':'budget'}="${u.id}"><span class="cdot" style="background:${u.color}"></span><div class="grow"><div class="title">${esc(u.name)}</div><div class="small muted">${dfull(u.due)} · ${u.min?'min ~':''}${fmt(Math.round(u.amount))}</div></div><span class="days ${daysCls(u.days)}">${daysTxt(u.days)}</span></div>`).join('')}</div>`:''}
+  ${S.cards.length?`<div class="links"><button id="lPlan">📉 Payoff plan<small>${payoffTeaser()}</small></button><button id="lUtil">${hot.length?'⚠️':'✅'} Card usage<small>${hot.length?`${hot.length} card${hot.length>1?'s':''} over 70%`:'All cards under 70%'}</small></button></div>`:''}
   <h2 style="margin-top:6px">This month, by card</h2>
   <div class="slides">${S.cards.slice().sort((x,y)=>(nextDue(x)||9e15)-(nextDue(y)||9e15)).map(c=>{
     const st=dueStatus(c), amt=+c.balance||0, paid=!!st.paid&&c.balance>0||c.balance<=0&&!c.stmtAmount;
@@ -453,15 +564,17 @@ function txnList(list){
 function vCards(){
   if(!S.cards.length) return `<div class="list"><div class="empty">No cards yet. Tap + to add one.</div></div>`;
   const sorted = S.cards.slice().sort((a,b)=>(nextDue(a)||9e15)-(nextDue(b)||9e15));
-  return `<div class="list">${sorted.map(c=>{
-    const st=dueStatus(c); const u = c.limit? c.balance/c.limit*100 : null;
-    return `<div class="item" data-card="${c.id}" style="flex-wrap:wrap">
-      <div class="dot" style="background:${c.color}">${esc(initials(c.name))}</div>
-      <div class="grow"><div class="title">${esc(c.name)}</div>
-        <div class="small muted">${nextDue(c)?'Due '+dfull(nextDue(c)):'No due date'}${(c.statementDate||c.statementDay)&&nextDue(c)?' · statement '+dfull(cycleStart(c,nextDue(c))):''}</div></div>
-      <div style="text-align:right"><div class="num" style="font-weight:700">${fmt(c.balance)}</div><span class="pill ${st.cls}">${st.label}</span></div>
-      ${u!==null?`<div style="flex-basis:100%;padding-left:48px"><div class="bar ${u>70?'danger':u>40?'warn':''}" style="margin-top:2px"><i style="width:${Math.min(u,100)}%"></i></div></div>`:''}
-    </div>`;}).join('')}</div>
+  const hot = hotCards();
+  return `${hot.length?`<div class="alert r"><span style="font-size:20px">⚠️</span><div class="grow"><b>${hot.length} card${hot.length>1?'s are':' is'} over 70% of the limit.</b><div class="small muted">Keeping each card under 30% is better for your credit score. Pay ${fmt(hot.reduce((a,c)=>a+toUnder30(c),0))} in total to get them there.</div></div></div>`:''}
+  <div class="links"><button id="lPlan">📉 Debt payoff plan<small>${payoffTeaser()}</small></button><button id="mIcsAll">🗓️ Calendar reminders<small>All due dates, 3 days before</small></button></div>
+  ${sorted.map(c=>{
+    const st=dueStatus(c); const u=util(c), h=u>70;
+    return `<div class="ctile${h?' hot':''}" data-card="${c.id}" style="background:linear-gradient(150deg,rgba(255,255,255,.18) 0%,rgba(0,0,0,.3) 55%,rgba(0,0,0,.6) 100%),${c.color}">
+      <div class="row"><b style="font-size:17px">${esc(c.name)}</b><span class="sbadge">${st.label}</span></div>
+      <div class="row" style="align-items:flex-end"><div><div class="bal num">${fmt(c.balance)}</div><div class="sline">${nextDue(c)?'Due '+dfull(nextDue(c)):'No due date'}${c.limit?' · limit '+fmt(c.limit):''}</div></div>${u!==null?`<b class="num" style="font-size:15px">${Math.round(u)}%</b>`:'<span class="chip"></span>'}</div>
+      ${u!==null?`<div class="bar ${h?'danger':''}"><i style="width:${Math.min(u,100)}%"></i></div>`:''}
+      ${h?`<div class="warnline">Pay ${fmt(toUnder30(c))} to get under 30%</div>`:''}
+    </div>`;}).join('')}
     <div class="hint">Tap a card to record a payment, edit it, or add its due date to your iPhone Calendar.</div>`;
 }
 const ord = n => n + (n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th');
@@ -495,8 +608,26 @@ function vSpend(){
       ${r.items.map(t=>`<div class="kv" data-txn="${t.id}" style="cursor:pointer"><span class="muted small">${t.date.slice(8)} ${MONTHS[+t.date.slice(5,7)-1]}${t.note?' · '+esc(t.note):''}</span><span class="num">${fmt(t.amount)}</span></div>`).join('')}</details>`).join('');
   return `${monthSeg()}
   <div class="card" style="margin:8px 16px 0">${donut}</div>
+  ${compareChart(viewMonth)}
   ${rows.length?`<div class="card" style="margin:12px 16px 0"><div class="muted small" style="margin-bottom:4px">Where your money went · tap a category for its entries</div>${legend}</div>`:''}
   <div class="card" style="margin:12px 16px 12px"><div class="kv" style="border-top:0"><span class="muted">Card payments this month</span><span class="num"><b>${fmt(paid)}</b></span></div></div>`;
+}
+
+// This month vs last month, per category (simple CSS bars)
+function compareChart(vm){
+  const mk=monthKey(vm), pd=new Date(vm.getFullYear(),vm.getMonth()-1,1), pk=monthKey(pd);
+  const sum=k=>{ const o={}; monthTxns(k).forEach(t=>o[t.cat||'Other']=(o[t.cat||'Other']||0)+t.amount); return o; };
+  const a=sum(mk), b=sum(pk); const ta=Object.values(a).reduce((x,y)=>x+y,0), tb=Object.values(b).reduce((x,y)=>x+y,0);
+  if(!ta&&!tb) return '';
+  const cats=[...new Set([...Object.keys(a),...Object.keys(b)])].sort((x,y)=>Math.max(a[y]||0,b[y]||0)-Math.max(a[x]||0,b[x]||0)).slice(0,6);
+  const max=Math.max(...cats.map(c=>Math.max(a[c]||0,b[c]||0)),1);
+  const diff=ta-tb, isNow=mk===monthKey(new Date());
+  const head = tb ? `${diff>0?'▲':'▼'} ${fmt(Math.abs(Math.round(diff)))} ${diff>0?'more':'less'} than ${MONTHS[pd.getMonth()]}` : `Nothing recorded in ${MONTHS[pd.getMonth()]}`;
+  return `<div class="card" style="margin:12px 16px 0"><div class="row"><span class="muted small">${MONTHS[vm.getMonth()]} vs ${MONTHS[pd.getMonth()]}</span><b class="small" style="color:${!tb?'var(--muted)':diff>0?'var(--danger)':'var(--ok)'}">${head}</b></div>
+    <div class="row" style="margin:8px 0 2px"><div><div class="muted small">${MONTHS[vm.getMonth()]}${isNow?' so far':''}</div><b class="num" style="font-size:20px">${fmt(Math.round(ta))}</b></div><div style="text-align:right"><div class="muted small">${MONTHS[pd.getMonth()]}</div><b class="num muted" style="font-size:20px">${fmt(Math.round(tb))}</b></div></div>
+    <div class="keyrow"><span><i style="background:#e5354f"></i>${MONTHS[vm.getMonth()]}</span><span><i style="background:rgba(255,255,255,.3)"></i>${MONTHS[pd.getMonth()]}</span></div>
+    <div class="cmp">${cats.map(c=>`<span class="cl">${esc(c)}</span><div class="bars"><div class="b now" style="width:${(a[c]||0)/max*100}%"></div><div class="b prev" style="width:${(b[c]||0)/max*100}%"></div></div>`).join('')}</div>
+  </div>`;
 }
 
 function billCycle(b){
@@ -549,7 +680,16 @@ function vMore(){
   return `
   <div class="list">
     <div class="item" id="mIncome"><div class="grow"><div class="title">Monthly income</div>${+S.reimb?`<div class="small muted">Salary ${fmt(S.income)} + reimbursement ${fmt(S.reimb)}</div>`:''}</div><div class="num muted">${fmt(totalIncome())}</div></div>
-    <div class="item" id="mIcsAll"><div class="grow"><div class="title">Add all due dates to Calendar</div><div class="small muted">Monthly reminders 3 days before and on the due day</div></div></div>
+    <div class="item" id="mPlan"><div class="grow"><div class="title">Debt payoff plan</div><div class="small muted">${payoffTeaser()}</div></div></div>
+  </div>
+  <h2>Reminders</h2>
+  <div class="list">
+    <div class="item" id="mIcsAll"><div class="grow"><div class="title">Add all due dates to Calendar</div><div class="small muted">Cards and bills, alerts 3 days before and on the day</div></div></div>
+    <div class="item" id="mRemHow"><div class="grow"><div class="title">How reminders work</div><div class="small muted">Why the Calendar is the reliable option</div></div></div>
+  </div>
+  <h2>Privacy</h2>
+  <div class="list">
+    <div class="item" id="mLock"><div class="grow"><div class="title">App lock</div><div class="small muted">${lockCfg()?'On · '+(lockCfg().cred?'Face ID + PIN':'PIN'):'Off · lock CardTrack with Face ID or a PIN'}</div></div></div>
   </div>
   <h2>Bills from messages</h2>
   <div class="list">
@@ -558,7 +698,7 @@ function vMore(){
   </div>
   <h2>Backup</h2>
   <div class="list">
-    <div class="item" id="mExport"><div class="grow"><div class="title">Export backup</div><div class="small muted">Saves a file you can keep in iCloud Drive or Files</div></div></div>
+    <div class="item" id="mExport"><div class="grow"><div class="title">Export backup</div><div class="small muted">Saves a file to iCloud Drive or Files · ${meta().lastBackup?'last backup '+dfull(parseISO(meta().lastBackup)):'no backup yet'}</div></div></div>
     <div class="item" id="mCsv"><div class="grow"><div class="title">Export expenses as CSV</div><div class="small muted">Opens in Excel or Numbers</div></div></div>
     <div class="item" id="mCopy"><div class="grow"><div class="title">Copy backup code</div><div class="small muted">Paste it into Notes or another phone</div></div></div>
     <div class="item" id="mPaste"><div class="grow"><div class="title">Paste backup code</div><div class="small muted">Replaces everything on this phone</div></div></div>
@@ -576,8 +716,8 @@ $('#sheetBg').addEventListener('click',e=>{ if(e.target.id==='sheetBg') closeShe
 const num = v => { const n = parseFloat(String(v).replace(/,/g,'')); return isFinite(n)? Math.round(n*100)/100 : 0; };
 const dayOrNull = v => { const n=parseInt(v,10); return n>=1&&n<=31?n:null; };
 
-function expenseForm(t){
-  const isNew=!t; t = t || {date:iso(today()),cat:'Food',cardId:'',amount:'',note:''};
+function expenseForm(t, preset){
+  const isNew=!t; t = t || {date:iso(today()),cat:meta().lastCat||'Food',cardId:lastCard(),amount:'',note:'',...(preset||{})};
   openSheet(`<h3>${isNew?'Add expense':'Edit expense'}</h3>
     <label class="field"><span>Amount (AED)</span><input id="fAmt" inputmode="decimal" value="${t.amount||''}" placeholder="0" autocomplete="off"></label>
     <div class="chips" id="fCats">${CATS.map(c=>`<button type="button" class="${c===t.cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
@@ -595,9 +735,9 @@ function expenseForm(t){
       const amount=num(root.querySelector('#fAmt').value); if(amount<=0){toast('Enter an amount');return;}
       const nt={...t,id:t.id||uid(),ts:t.ts||Date.now(),type:'expense',amount,cat,cardId:root.querySelector('#fCard').value||null,date:root.querySelector('#fDate').value||iso(today()),note:root.querySelector('#fNote').value.trim()};
       if(!isNew){ applyTxn(t,-1); S.txns=S.txns.filter(x=>x.id!==t.id); }
-      applyTxn(nt,1); S.txns.push(nt); save(); closeSheet(); render(); toast('Saved');
+      applyTxn(nt,1); S.txns.push(nt); save(); if(isNew) setMeta({lastCard:nt.cardId||'',lastCat:cat}); closeSheet(); render(); toast('Saved');
     };
-    if(isNew) setTimeout(()=>root.querySelector('#fAmt').focus(),250);
+    if(isNew) setTimeout(()=>root.querySelector('#fAmt')?.focus(),250);
   });
 }
 // Keep card balances in step with expenses (+) and payments (−)
@@ -636,7 +776,10 @@ function cardDetail(card){
     <div class="card">
       <div class="muted small">Owed</div><div class="big">${fmt(card.balance)}</div>
       <div class="kv"><span class="muted">Next due</span><span>${st.due?dfull(st.due):'—'} <span class="pill ${st.cls}">${st.label}</span></span></div>
-      ${card.limit?`<div class="kv"><span class="muted">Credit limit</span><span class="num">${fmt(card.limit)}</span></div><div class="kv"><span class="muted">Available</span><span class="num">${fmt(card.limit-card.balance)}</span></div>`:''}
+      ${card.limit?`<div class="kv"><span class="muted">Credit limit</span><span class="num">${fmt(card.limit)}</span></div><div class="kv"><span class="muted">Available</span><span class="num">${fmt(card.limit-card.balance)}</span></div>
+        <div class="kv"><span class="muted">Limit used</span><span class="pill ${util(card)>70?'danger':util(card)>30?'warn':'ok'}">${Math.round(util(card))}%</span></div>
+        ${util(card)>30?`<div class="kv"><span class="muted">To get under 30%</span><span class="num"><b>pay ${fmt(toUnder30(card))}</b></span></div>`:''}`:''}
+      ${card.rate?`<div class="kv"><span class="muted">Interest</span><span>${card.rate}% a month</span></div>`:''}
       ${card.stmtAmount?`<div class="kv"><span class="muted">Statement amount</span><span class="num"><b>${fmt(card.stmtAmount)}</b></span></div>`:''}
       <div class="kv"><span class="muted">Statement date</span><span>${(card.statementDate||card.statementDay)&&st.due?dfull(cycleStart(card,st.due)):'—'}</span></div>
       <div class="kv"><span class="muted">Plan</span><span>${payModeText(card)}</span></div>
@@ -670,12 +813,19 @@ function cardForm(card){
       <option value="installment" ${card.payMode==='installment'?'selected':''}>Fixed monthly installment</option></select></label>
     <div class="grid2"><label class="field"><span>Monthly installment</span><input id="kInst" inputmode="decimal" value="${card.installment||''}" placeholder="0"></label>
     <label class="field"><span>Installments end</span><input id="kEnds" value="${esc(card.instEnds||'')}" placeholder="e.g. Feb 2027"></label></div>
-    <div class="chips" id="kColor">${COLORS.map(c=>`<button type="button" data-c="${c}" style="background:${c};width:32px;height:32px;padding:0;${c===card.color?'outline:3px solid var(--text);outline-offset:2px':''}" aria-label="Colour"></button>`).join('')}</div>
+    <label class="field"><span>Interest rate, % per month (optional, for the payoff plan)</span><input id="kRate" inputmode="decimal" value="${card.rate||''}" placeholder="e.g. 3.25"></label>
+    <div class="hint" id="kBankHint" style="margin-bottom:6px"></div>
+    <div class="chips" id="kColor">${[...new Set([bankColor(card.name),...COLORS].filter(Boolean))].map(c=>`<button type="button" data-c="${c}" style="background:${c};width:32px;height:32px;padding:0;${c===card.color?'outline:3px solid var(--text);outline-offset:2px':''}" aria-label="Colour"></button>`).join('')}</div>
     <label class="field"><span>Notes</span><input id="kNotes" value="${esc(card.notes)}" placeholder="Optional"></label>
     <div class="actions">${isNew?'':'<button class="btn-danger" id="kDel">Delete</button>'}<button id="kCancel">Cancel</button><button class="btn-primary" id="kSave">Save</button></div>`,
   root=>{
     let color=card.color;
-    root.querySelector('#kColor').onclick=e=>{const b=e.target.closest('button'); if(!b)return; color=b.dataset.c; root.querySelectorAll('#kColor button').forEach(x=>x.style.outline=x===b?'3px solid var(--text)':'none');};
+    const pickColor=c=>{ color=c; root.querySelectorAll('#kColor button').forEach(x=>x.style.outline=x.dataset.c===c?'3px solid var(--text)':'none'); };
+    root.querySelector('#kColor').onclick=e=>{const b=e.target.closest('button'); if(!b)return; pickColor(b.dataset.c);};
+    const bankHint=()=>{ const bc=bankColor(root.querySelector('#kName').value), h=root.querySelector('#kBankHint');
+      h.innerHTML=bc&&bc!==color?`<button type="button" id="kUseBank" style="padding:7px 12px;font-size:13px"><span class="cdot" style="display:inline-block;background:${bc};vertical-align:-1px;margin-right:6px"></span>Use bank colour</button>`:'';
+      h.querySelector('#kUseBank')?.addEventListener('click',()=>{ if(!root.querySelector(`#kColor [data-c="${bc}"]`)) root.querySelector('#kColor').insertAdjacentHTML('afterbegin',`<button type="button" data-c="${bc}" style="background:${bc};width:32px;height:32px;padding:0" aria-label="Colour"></button>`); pickColor(bc); bankHint(); }); };
+    root.querySelector('#kName').oninput=bankHint; bankHint();
     root.querySelector('#kCancel').onclick=closeSheet;
     if(!isNew) root.querySelector('#kDel').onclick=()=>{ if(confirm(`Delete ${card.name}? Its expenses stay, marked as cash.`)){ S.cards=S.cards.filter(c=>c.id!==card.id); S.txns=S.txns.filter(t=>!(t.type==='payment'&&t.cardId===card.id)).map(t=>t.cardId===card.id?{...t,cardId:null}:t); save(); closeSheet(); render(); } };
     root.querySelector('#kSave').onclick=()=>{
@@ -683,7 +833,7 @@ function cardForm(card){
       const data={name,limit:num(root.querySelector('#kLimit').value),balance:num(root.querySelector('#kBal').value),
         statementDate:root.querySelector('#kStmt').value||null,dueDate:root.querySelector('#kDue').value||null,
         payMode:root.querySelector('#kMode').value,installment:num(root.querySelector('#kInst').value),instEnds:root.querySelector('#kEnds').value.trim(),
-        color,notes:root.querySelector('#kNotes').value.trim()};
+        color,notes:root.querySelector('#kNotes').value.trim(),rate:num(root.querySelector('#kRate').value)||null};
       if(data.tracker){ data.billDate=data.dueDate=null; }
       data.dueDay=data.dueDate?parseISO(data.dueDate).getDate():card.dueDay||null; data.statementDay=data.statementDate?parseISO(data.statementDate).getDate():card.statementDay||null;
       if(isNew) S.cards.push({id:uid(),instPaid:0,...data}); else Object.assign(card,data);
@@ -799,7 +949,7 @@ function incomeForm(){
 function downloadIcs(cards, filename, bills=[]){
   const stamp = new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//CardTrack//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
-  cards.concat(bills.filter(b=>b.dueDay&&!b.simple).map(b=>({id:b.id,name:b.name,dueDay:b.dueDay,payMode:'bill'}))).filter(c=>c.dueDay).forEach(c=>{
+  cards.concat(bills.filter(b=>(b.dueDay||b.day)&&!b.simple&&!b.tracker).map(b=>({id:b.id,name:b.name,dueDay:b.dueDay||b.day,payMode:'bill'}))).filter(c=>c.dueDay).forEach(c=>{
     const d = nextDue(c); const ds = iso(d).replace(/-/g,''); const de = iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)).replace(/-/g,'');
     lines.push('BEGIN:VEVENT',`UID:cardtrack-${c.id}@local`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${ds}`,`DTEND;VALUE=DATE:${de}`,
       // Days above 28 fall back to the last day of short months
@@ -832,13 +982,231 @@ function exportCsv(){
   saveFile(rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n'),`cardtrack-${iso(today())}.csv`,'text/csv');
 }
 
+// ---------- backup with confirm + last-backup date ----------
+function exportBackup(){
+  const name=`cardtrack-backup-${iso(today())}.json`, text=JSON.stringify({...S,exportedAt:new Date().toISOString()},null,1);
+  const done=()=>{ setMeta({lastBackup:iso(today())}); render(); toast('Backup saved'); };
+  const file=new File([text],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],title:name}).then(done).catch(e=>{ if(e&&e.name!=='AbortError') toast('Could not share the file'); });
+    return;
+  }
+  saveFile(text,name,'application/json'); done();
+}
+function restoreConfirm(d, from){
+  const when=d.exportedAt?dfull(new Date(d.exportedAt)):null;
+  const owed=(d.cards||[]).reduce((a,c)=>a+(+c.balance||0),0);
+  openSheet(`<h3>Restore this backup?</h3>
+    <div class="card">
+      ${from?`<div class="kv"><span class="muted">File</span><span class="small" style="text-align:right;word-break:break-all">${esc(from)}</span></div>`:''}
+      ${when?`<div class="kv"><span class="muted">Saved on</span><span>${when}</span></div>`:''}
+      <div class="kv"><span class="muted">Cards</span><span>${d.cards.length} · ${fmt(owed)} owed</span></div>
+      <div class="kv"><span class="muted">Expenses and payments</span><span>${d.txns.length}</span></div>
+      <div class="kv"><span class="muted">Budget lines</span><span>${(d.budgets||[]).length}</span></div>
+    </div>
+    <div class="hint">This <b>replaces everything</b> on this phone (${S.cards.length} cards, ${S.txns.length} entries now). Tip: export a backup of the current data first if you might want it back.</div>
+    <div class="actions"><button id="rBak">Back up current first</button></div>
+    <div class="actions"><button id="rCancel">Cancel</button><button class="btn-primary" id="rGo">Replace and restore</button></div>`,
+  r=>{ r.querySelector('#rCancel').onclick=closeSheet; r.querySelector('#rBak').onclick=exportBackup;
+    r.querySelector('#rGo').onclick=()=>{ closeSheet(); const c={...d}; delete c.exportedAt; restore(c); toast('Backup restored'); }; });
+}
+
+// ---------- quick add ----------
+function usualCats(){
+  const since=iso(new Date(Date.now()-120*864e5)), n={};
+  S.txns.forEach(t=>{ if(t.type==='expense'&&t.date>=since) n[t.cat]=(n[t.cat]||0)+1; });
+  const top=Object.keys(n).sort((a,b)=>n[b]-n[a]);
+  ['Food','Groceries','Fuel','Dining out','Shopping','Transport'].forEach(c=>{ if(!top.includes(c)) top.push(c); });
+  return top.slice(0,6);
+}
+function lastCard(){ const id=meta().lastCard; return id&&S.cards.some(c=>c.id===id)?id:''; }
+function quickAdd(){
+  const cats=usualCats(); let cat=meta().lastCat&&cats.includes(meta().lastCat)?meta().lastCat:cats[0], card=lastCard();
+  openSheet(`<h3>Quick add</h3>
+    <input class="qamt num" id="qAmt" inputmode="decimal" placeholder="AED 0" autocomplete="off">
+    <div class="chips" id="qCats" style="justify-content:center">${cats.map(c=>`<button type="button" class="${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+    <div class="cardchips" id="qCard"><button type="button" data-k="" class="${card===''?'on':''}">💵 Cash / debit</button>${S.cards.map(c=>`<button type="button" data-k="${c.id}" class="${c.id===card?'on':''}"><span class="cdot" style="background:${c.color}"></span>${esc(c.name)}</button>`).join('')}</div>
+    <div class="actions"><button id="qMore">More details</button><button class="btn-primary" id="qSave">Add expense</button></div>`,
+  r=>{
+    const pick=(sel,attr,set)=>r.querySelector(sel).onclick=e=>{ const b=e.target.closest('button'); if(!b) return; set(b.dataset[attr]); r.querySelectorAll(sel+' button').forEach(x=>x.classList.toggle('on',x===b)); };
+    pick('#qCats','c',v=>cat=v); pick('#qCard','k',v=>card=v);
+    r.querySelector('#qCard .on')?.scrollIntoView({inline:'center',block:'nearest'});
+    r.querySelector('#qMore').onclick=()=>expenseForm(null,{amount:num(r.querySelector('#qAmt').value)||'',cat,cardId:card});
+    const go=()=>{ const amount=num(r.querySelector('#qAmt').value); if(amount<=0){ toast('Enter an amount'); return; }
+      const nt={id:uid(),ts:Date.now(),type:'expense',amount,cat,cardId:card||null,date:iso(today()),note:''};
+      applyTxn(nt,1); S.txns.push(nt); save(); setMeta({lastCard:card,lastCat:cat}); closeSheet(); render();
+      const c=S.cards.find(x=>x.id===card); toast(`Added ${fmt(amount)} · ${c?c.name:'cash'}`); };
+    r.querySelector('#qSave').onclick=go;
+    r.querySelector('#qAmt').onkeydown=e=>{ if(e.key==='Enter') go(); };
+    setTimeout(()=>r.querySelector('#qAmt')?.focus(),250);
+  });
+}
+
+// ---------- debt payoff plan (estimate) ----------
+function payoffCfg(){ return {monthly:null,method:'auto',...(S.payoff||{})}; }
+// minimums plus the "Planned Savings" from the Budget tab
+function payoffDefault(){
+  const mins=S.cards.reduce((a,c)=>a+minPay(c),0);
+  const savings=totalIncome()-S.budgets.reduce((a,b)=>a+(+b.amount||0),0)-S.cards.filter(c=>c.payMode==='installment').reduce((a,c)=>a+(+c.installment||0),0);
+  return Math.round(mins+Math.max(0,savings));
+}
+function simulatePayoff(monthly, method){
+  let cards=S.cards.filter(c=>+c.balance>0).map(c=>({id:c.id,name:c.name,color:c.color,bal:+c.balance,rate:(+c.rate||0)/100,src:c,month:null}));
+  const anyRate=cards.some(c=>c.rate>0);
+  const m = method==='auto' ? (anyRate?'rate':'small') : method;
+  // fixed installment plans keep their schedule, so extra money goes to the other cards first
+  const inst=c=>c.src.payMode==='installment'&&+c.src.installment>0?1:0;
+  const order=cards.slice().sort((a,b)=> (inst(a)-inst(b)) || (m==='rate' ? (b.rate-a.rate)||(a.bal-b.bal) : (a.bal-b.bal)));
+  const mins0=cards.reduce((a,c)=>a+minPay({...c.src,balance:c.bal}),0);
+  let interest=0, k=0, short=false;
+  while(cards.some(c=>c.bal>0.5) && k<240){
+    k++;
+    cards.forEach(c=>{ if(c.bal>0){ const i=c.bal*c.rate; c.bal+=i; interest+=i; } });
+    let budget=monthly;
+    const mins=cards.map(c=>c.bal>0?Math.min(c.bal,minPay({...c.src,balance:c.bal})):0);
+    const need=mins.reduce((a,x)=>a+x,0); if(budget<need){ budget=need; short=true; }
+    cards.forEach((c,i)=>{ c.bal-=mins[i]; budget-=mins[i]; });
+    for(const c of order){ if(budget<=0) break; if(c.bal>0){ const p=Math.min(c.bal,budget); c.bal-=p; budget-=p; } }
+    cards.forEach(c=>{ if(c.bal<=0.5&&c.month===null){ c.bal=0; c.month=k; } });
+  }
+  return {order, months:k, done:!cards.some(c=>c.bal>0.5), interest, method:m, anyRate, short, mins:Math.round(mins0)};
+}
+function monthAfter(n){ const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()+n); return `${MONTHS[d.getMonth()]} ${d.getFullYear()}`; }
+function payoffTeaser(){
+  if(!S.cards.some(c=>+c.balance>0)) return 'No card debt 🎉';
+  const cfg=payoffCfg(), r=simulatePayoff(cfg.monthly||payoffDefault(),cfg.method);
+  return r.done?`Debt-free by ~${monthAfter(r.months)}`:'See which card to pay first';
+}
+function payoffSheet(){
+  const cfg=payoffCfg();
+  const draw=()=>{
+    const monthly=cfg.monthly||payoffDefault(), r=simulatePayoff(monthly,cfg.method), first=r.order[0];
+    if(!first){ return `<div class="empty">You have no card balances. Nothing to pay off 🎉</div>`; }
+    const why = r.method==='rate'
+      ? `It has the <b>highest interest rate</b> (${(first.rate*100).toFixed(2)}% a month), so every extra dirham there saves the most interest. This is the "avalanche" method.`
+      : `It has the <b>smallest balance</b> (${fmt(first.src.balance)}), so it is cleared quickly and its monthly payment then rolls onto the next card. This is the "snowball" method.${r.anyRate?'':' Add each card\'s interest rate (Edit card) to switch to paying the most expensive card first.'}`;
+    return `<div class="card">
+      <div class="row"><span class="muted small">Debt-free</span><span class="est">Estimate</span></div>
+      <div class="big">${r.done?'~'+monthAfter(r.months):'10+ years'}</div>
+      <div class="small muted">${r.done?`${r.months} month${r.months>1?'s':''} paying ${fmt(Math.max(monthly,r.mins))} a month`:'At this amount the balances barely go down'}${r.anyRate?` · about ${fmt(Math.round(r.interest))} interest`:''}</div>
+    </div>
+    <div class="card"><div class="muted small" style="margin-bottom:6px">Pay extra on this card first</div>
+      <div class="row" style="justify-content:flex-start;gap:12px"><span class="dot" style="background:${first.color}">${esc(initials(first.name))}</span><div><b style="font-size:18px">${esc(first.name)}</b><div class="small muted">${fmt(first.src.balance)} owed</div></div></div>
+      <div class="small" style="margin-top:10px;line-height:1.45">${why}</div></div>
+    <div class="card"><div class="muted small" style="margin-bottom:2px">Order and estimated payoff month</div>
+      ${r.order.map((c,i)=>`<div class="plan-step"><span class="n" style="background:${c.color}">${i+1}</span><div style="flex:1;min-width:0"><b>${esc(c.name)}</b><div class="small muted">${fmt(c.src.balance)} now · minimum ~${fmt(Math.round(minPay(c.src)))}${c.rate?` · ${(c.rate*100).toFixed(2)}%/mo`:''}</div></div><span class="small num" style="text-align:right">${c.month?monthAfter(c.month):'—'}</span></div>`).join('')}</div>
+    ${r.short?`<div class="hint" style="color:var(--warn)">Your monthly amount is below the minimum payments (${fmt(r.mins)}), so the plan uses the minimums.</div>`:''}
+    <div class="hint">How this is worked out: every card gets its minimum (your installment, or 5% of the balance with AED 100 at least), and the rest of your monthly amount goes to the card above. Cards on a fixed installment plan keep paying their installment and come last. ${r.anyRate?'Interest uses the rates you entered.':'<b>No interest is included</b> because no card has a rate yet, so the real date will be later.'} It assumes no new spending on the cards. Use it as a guide, not a promise.</div>`;
+  };
+  openSheet(`<h3>Debt payoff plan</h3>
+    <label class="field"><span>Amount you can put towards cards each month (AED)</span><input id="poAmt" inputmode="decimal" value="${cfg.monthly||''}" placeholder="${payoffDefault()}"></label>
+    <div class="hint" style="margin-top:-6px">Leave empty to use your minimums plus your planned savings (${fmt(payoffDefault())}).</div>
+    <div class="seg3" id="poM">${[['auto','Best for me'],['rate','Highest rate'],['small','Smallest first']].map(([k,l])=>`<button type="button" data-m="${k}" class="${cfg.method===k?'on':''}">${l}</button>`).join('')}</div>
+    <div id="poOut">${draw()}</div>
+    <div class="actions"><button class="btn-primary" id="poClose">Done</button></div>`,
+  r=>{
+    const upd=()=>{ S.payoff={monthly:cfg.monthly,method:cfg.method}; save(); r.querySelector('#poOut').innerHTML=draw(); };
+    r.querySelector('#poAmt').oninput=e=>{ cfg.monthly=num(e.target.value)||null; upd(); };
+    r.querySelector('#poM').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; cfg.method=b.dataset.m; r.querySelectorAll('#poM button').forEach(x=>x.classList.toggle('on',x===b)); upd(); };
+    r.querySelector('#poClose').onclick=()=>{ closeSheet(); render(); };
+  });
+}
+
+// ---------- reminders: what an iPhone web app can and cannot do ----------
+function remindersHow(){
+  openSheet(`<h3>How reminders work</h3>
+    <div class="hint"><b>The honest part:</b> CardTrack is a free web app with no server, and your data never leaves this phone. Apple only lets a web app send a notification when a server pushes it, so CardTrack <b>cannot</b> pop up a notification while it is closed.</div>
+    <div class="hint">What it does instead:</div>
+    <ul class="steps">
+      <li><b>iPhone Calendar alerts (recommended).</b> Tap below once. Each card and bill becomes a monthly event with an alert 3 days before and on the due day. These alerts work even when CardTrack is closed. Add it again after you change a due date.</li>
+      <li><b>In-app reminder.</b> When you open CardTrack, a red bar shows anything due in the next 3 days, and <b>Due soon</b> on Overview lists the next payments.</li>
+    </ul>
+    <div class="actions"><button class="btn-primary" id="rhIcs">Add all due dates to Calendar</button></div>
+    <div class="actions"><button id="rhClose">Close</button></div>`,
+  r=>{ r.querySelector('#rhIcs').onclick=()=>downloadIcs(S.cards,'cardtrack-due-dates.ics',S.budgets); r.querySelector('#rhClose').onclick=closeSheet; });
+}
+
+// ---------- app lock: Face ID (passkey on this device) with a PIN as backup ----------
+const b64e=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const rand=n=>crypto.getRandomValues(new Uint8Array(n));
+function lockCfg(){ return meta().lock||null; }
+async function pinHash(pin,salt){ const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pin)); return b64e(d); }
+async function bioAvailable(){ try{ return !!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); }catch(e){ return false; } }
+async function bioCreate(){
+  const cred=await navigator.credentials.create({publicKey:{challenge:rand(32),rp:{name:'CardTrack'},
+    user:{id:rand(16),name:'CardTrack lock',displayName:'CardTrack lock'},
+    pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+    authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000,attestation:'none'}});
+  return b64e(cred.rawId);
+}
+async function bioCheck(id){
+  const a=await navigator.credentials.get({publicKey:{challenge:rand(32),allowCredentials:[{type:'public-key',id:b64d(id),transports:['internal']}],userVerification:'required',timeout:60000}});
+  return !!a;
+}
+let locked=false, hiddenAt=0;
+function showLock(){
+  const cfg=lockCfg(); if(!cfg) return; locked=true; closeSheet(); smsBar(false);
+  let pin='';
+  const el=$('#lock'); el.hidden=false;
+  el.innerHTML=`<img src="icon-180.png" width="64" height="64" style="border-radius:16px" alt="">
+    <div class="lt">CardTrack is locked</div><div class="ls" id="lkMsg">Enter your PIN</div>
+    <div class="pdots" id="lkDots">${'<i></i>'.repeat(4)}</div>
+    <div class="keypad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button class="ghost" id="lkBio">${cfg.cred?'Face ID':''}</button><button data-k="0">0</button><button class="ghost" data-k="del">Delete</button></div>
+    <button class="ghost" id="lkForgot" style="background:none;color:var(--muted);font-size:14px;margin-top:6px">Forgot PIN?</button>`;
+  const dots=()=>el.querySelectorAll('#lkDots i').forEach((d,i)=>d.classList.toggle('f',i<pin.length));
+  const unlock=()=>{ locked=false; el.hidden=true; el.innerHTML=''; render(); if(!importSms()) smsOnOpen(); };
+  el.querySelector('.keypad').onclick=async e=>{ const b=e.target.closest('[data-k]'); if(!b) return;
+    if(b.dataset.k==='del') pin=pin.slice(0,-1); else if(pin.length<4) pin+=b.dataset.k; dots();
+    if(pin.length===4){ if(await pinHash(pin,cfg.salt)===cfg.pin) unlock(); else { const d=el.querySelector('#lkDots'); d.classList.add('shake'); el.querySelector('#lkMsg').textContent='Wrong PIN, try again'; setTimeout(()=>{ d.classList.remove('shake'); pin=''; dots(); },400); } } };
+  const bio=()=>bioCheck(cfg.cred).then(ok=>ok&&unlock()).catch(()=>{ el.querySelector('#lkMsg').textContent='Tap Face ID or enter your PIN'; });
+  if(cfg.cred) el.querySelector('#lkBio').onclick=bio;
+  el.querySelector('#lkForgot').onclick=()=>{
+    if(confirm('There is no way to recover the PIN. You can erase everything on this phone and start again (restore a backup afterwards). Erase all data?')&&confirm('Are you sure? This cannot be undone.')){
+      setMeta({lock:null}); S=seed(); save(); unlock(); toast('Erased'); } };
+  if(cfg.cred) setTimeout(bio,350); // Safari may still want a tap; the Face ID key stays there
+}
+async function lockSetup(){
+  const cfg=lockCfg(), canBio=await bioAvailable();
+  openSheet(`<h3>App lock</h3>
+    <div class="hint">CardTrack asks for Face ID or your 4-digit PIN when you open it, and again after it has been in the background for a minute.</div>
+    ${cfg?`<div class="card"><div class="kv"><span class="muted">Status</span><span class="pill ok">On</span></div><div class="kv"><span class="muted">Face ID</span><span>${cfg.cred?'On':'Off'}</span></div></div>`:''}
+    ${cfg?'':`<label class="field"><span>New 4-digit PIN</span><input id="lk1" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+      <label class="field"><span>Type it again</span><input id="lk2" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>`}
+    ${canBio?`<label class="field" style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="lkFace" style="width:auto" ${!cfg||cfg.cred?'checked':''}><span style="margin:0">Also unlock with Face ID</span></label>`:`<div class="hint">Face ID isn't available here, so the lock uses your PIN. On iPhone, open CardTrack from the Home Screen or Safari to use Face ID.</div>`}
+    <div class="hint"><b>Good to know:</b> Face ID works through a passkey that iPhone saves for CardTrack (you may see it in the Passwords app). This lock keeps other people out of the app on your phone; it doesn't encrypt the data. If you forget the PIN it can't be recovered, so keep a backup.</div>
+    <div class="actions">${cfg?'<button class="btn-danger" id="lkOff">Turn off</button>':''}<button id="lkCancel">Cancel</button><button class="btn-primary" id="lkSave">${cfg?'Save':'Turn on'}</button></div>`,
+  r=>{
+    r.querySelector('#lkCancel').onclick=closeSheet;
+    r.querySelector('#lkOff')?.addEventListener('click',()=>{ setMeta({lock:null}); closeSheet(); render(); toast('App lock off'); });
+    r.querySelector('#lkSave').onclick=async ()=>{
+      let next=cfg?{...cfg}:null;
+      if(!cfg){ const a=r.querySelector('#lk1').value, b=r.querySelector('#lk2').value;
+        if(!/^\d{4}$/.test(a)){ toast('PIN must be 4 digits'); return; } if(a!==b){ toast('The PINs do not match'); return; }
+        const salt=b64e(rand(16)); next={salt,pin:await pinHash(a,salt),cred:null}; }
+      const wantFace=canBio&&r.querySelector('#lkFace').checked;
+      if(wantFace&&!next.cred){ try{ next.cred=await bioCreate(); }catch(e){ toast('Face ID was not set up. PIN only.'); next.cred=null; } }
+      if(!wantFace) next.cred=null;
+      setMeta({lock:next}); closeSheet(); render(); toast(next.cred?'Lock on · Face ID + PIN':'Lock on · PIN');
+    };
+  });
+}
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') hiddenAt=Date.now(); else if(lockCfg()&&!locked&&hiddenAt&&Date.now()-hiddenAt>60000) showLock(); });
+
+// ---------- bank colours ----------
+const BANK_COLORS=[[/emirates\s*islamic|\bEI\b/i,'#0a7d5a'],[/enbd|emirates\s*nbd/i,'#1f3f8f'],[/\bfab\b|first\s*abu\s*dhabi/i,'#1b4ea0'],[/rak\s*bank|\brak\b/i,'#c0362c'],
+  [/\bdib\b|dubai\s*islamic/i,'#0b6b4a'],[/adcb/i,'#b5121b'],[/mashreq/i,'#e5641e'],[/adib/i,'#0d6e8a'],[/cbd|commercial\s*bank/i,'#6b2c8f'],[/hsbc/i,'#c8102e'],[/citi/i,'#0a6fb8'],[/liv\b/i,'#5b2ee0'],[/wio/i,'#2b2b2b']];
+const bankColor = name => (BANK_COLORS.find(([re])=>re.test(name||''))||[])[1]||null;
+
 // ---------- events ----------
-$('#nav').onclick=e=>{const b=e.target.closest('button'); if(!b)return; tab=b.dataset.tab; viewMonth=new Date(); viewMonth.setDate(1); render(); window.scrollTo(0,0);};
+$('#nav').onclick=e=>{const b=e.target.closest('button'); if(!b)return; tab=b.dataset.tab; viewMonth=new Date(); viewMonth.setDate(1); render(); animView(); window.scrollTo(0,0);};
+// entrance animation only when switching tabs, not on every save
+function animView(){ const v=$('#view'); v.classList.remove('anim'); void v.offsetWidth; v.classList.add('anim'); clearTimeout(animView.t); animView.t=setTimeout(()=>v.classList.remove('anim'),900); }
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-tile]'); if(!t) return;
   const k=t.dataset.tile; if(k==='plan') document.getElementById('planTop')?.scrollIntoView({behavior:'smooth'});
   else if(k==='inst') installmentsSheet(); else if(k==='save'||k==='income') incomeForm(); else if(k==='spent'){ tab='spend'; render(); window.scrollTo(0,0); } });
 document.addEventListener('click',e=>{ if(e.target.closest('#monBtn')) monthPicker(); if(e.target.closest('#bAdd')) budgetForm(); });
-$('#addBtn').onclick=()=>({home:expenseForm,spend:expenseForm,cards:()=>cardForm(),budget:()=>budgetForm()})[tab]?.();
+$('#addBtn').onclick=()=>({home:()=>quickAdd(),spend:()=>quickAdd(),cards:()=>cardForm(),budget:()=>budgetForm()})[tab]?.();
 document.addEventListener('click',e=>{
   const m=e.target.closest('[data-mon]'); if(m){ viewMonth=new Date(viewMonth.getFullYear(),viewMonth.getMonth()+Number(m.dataset.mon),1); render(); return; }
   const inSheet = e.target.closest('#sheet');
@@ -848,8 +1216,14 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-budget]'); if(b){ budgetForm(S.budgets.find(x=>x.id===b.dataset.budget)); return; }
   if(e.target.closest('#heroOwed')){ breakdown(); return; }
   if(e.target.closest('#mIncome')) incomeForm();
-  if(e.target.closest('#mIcsAll')) downloadIcs(S.cards,'card-due-dates.ics',S.budgets);
-  if(e.target.closest('#mExport')) saveFile(JSON.stringify(S,null,1),`cardtrack-backup-${iso(today())}.json`,'application/json');
+  if(e.target.closest('#mIcsAll')) downloadIcs(S.cards,'cardtrack-due-dates.ics',S.budgets);
+  if(e.target.closest('#mExport')||e.target.closest('#bakNow')) exportBackup();
+  if(e.target.closest('#bakX')){ setMeta({bakSnooze:iso(today())}); render(); }
+  if(e.target.closest('#remX')){ setMeta({remDismiss:iso(today())}); render(); }
+  if(e.target.closest('#lPlan')||e.target.closest('#mPlan')) payoffSheet();
+  if(e.target.closest('#lUtil')){ tab='cards'; render(); animView(); window.scrollTo(0,0); }
+  if(e.target.closest('#mRemHow')) remindersHow();
+  if(e.target.closest('#mLock')) lockSetup();
   if(e.target.closest('#mCsv')) exportCsv();
   if(e.target.closest('#mCopy')) copyText(encodeBackup(S));
   if(e.target.closest('#mPaste')) pasteForm();
@@ -861,9 +1235,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
   if(e.target.id!=='mImport') return;
   const f=e.target.files[0]; if(!f) return;
-  f.text().then(txt=>{ const d=JSON.parse(txt); if(!Array.isArray(d.cards)||!Array.isArray(d.txns)) throw 0;
-    if(!confirm('Replace everything on this phone with this backup?')) return;
-    S=d; save(); render(); toast('Backup restored'); }).catch(()=>toast('That file is not a CardTrack backup'));
+  e.target.value='';
+  f.text().then(txt=>{ const d=JSON.parse(txt); if(!Array.isArray(d.cards)||!Array.isArray(d.txns)) throw 0; restoreConfirm(d, f.name); })
+    .catch(()=>toast('That file is not a CardTrack backup'));
 });
 
 // Backup codes: base64url JSON, also accepted as a link ending in #d=<code>
@@ -1250,11 +1624,12 @@ function smsOnOpen(){ if(smsCfg().on===true&&!$('#sheetBg').classList.contains('
 $('#smsGo').onclick=()=>{ smsBar(false); smsFromClipboard(); };
 $('#smsX').onclick=()=>smsBar(false);
 window.addEventListener('hashchange',importSms);
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ if(!importSms()) smsOnOpen(); } });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&!locked){ if(!importSms()) smsOnOpen(); } });
 $('#scanBtn').onclick=()=>$('#scanFile').click();
 $('#scanFile').onchange=e=>{ const f=[...e.target.files]; e.target.value=''; if(f.length) scanFiles(f); };
 
-load(); render(); importFromLink(); if(!importSms()) smsOnOpen();
+load(); render(); animView();
+if(lockCfg()) showLock(); else { importFromLink(); if(!importSms()) smsOnOpen(); }
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
