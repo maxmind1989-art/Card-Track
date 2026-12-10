@@ -213,6 +213,12 @@ function load(){
     if(S.budgets.length && !S.budgets.some(b=>/additional\s*items/i.test(b.name))) S.budgets.push({id:uid(),name:'Additional Items',amount:0,cat:'Other',day:null,billDate:null,dueDate:null,billDay:null,dueDay:null});
     S.m8=1;
   }
+  if(!S.m9){ // "Additional Items" is just an amount: no target, dates or paid status
+    S.budgets.forEach(b=>{ if(/additional\s*items/i.test(b.name)){ b.simple=true; b.tracker=false;
+      if(b.paid){ b.amount=+b.prevAmount||+b.amount||0; } b.paid=false; delete b.prevAmount;
+      b.billDate=b.dueDate=null; b.billDay=b.dueDay=null; b.day=null; } });
+    S.m9=1;
+  }
   save();
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast('Could not save'); } }
@@ -469,6 +475,10 @@ function vBudget(){
   </div>
   <div class="plan-h" id="planTop"><h2>Monthly plan</h2><span class="tot">Total Planned: <b>${fmt(total)}</b></span></div>
   ${S.budgets.map(b=>{
+    if(b.simple) return `<div class="bitem" data-budget="${b.id}">${catIc(b.cat)}
+      <div class="grow"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="min-width:0"><div class="title" style="font-weight:700;font-size:17px">${esc(b.name)}</div><div class="small muted">Extra spending this month</div></div>
+        <div class="num" style="text-align:right"><b style="font-size:18px">${fmt(b.amount)}</b></div></div></div>
+      <span class="chev2">›</span></div>`;
     const s = byCat[b.cat]||0; const pct = b.paid?100:b.amount? s/b.amount*100 : (s?100:0);
     const bits=[b.cat];
     if(b.day) bits.push('on the '+ord(b.day));
@@ -481,7 +491,7 @@ function vBudget(){
         <div class="barrow"><div class="bar ${pct>100?'danger':pct>85?'warn':''}"><i style="width:${Math.min(pct,100)}%"></i></div><span class="pct">${Math.round(pct)}%</span></div></div>
       <span class="chev2">›</span></div>`;}).join('') || '<div class="list"><div class="empty">No budget lines yet. Tap + to add one.</div></div>'}
   ${other.length?`<h2>Outside the plan</h2><div class="list">${other.map(([c,v])=>`<div class="item">${catIc(c)}<div class="grow title">${esc(c)}</div><div class="num">${fmt(v)}</div></div>`).join('')}</div>`:''}
-  <div class="hint">Tap a line to change it, including its bill date and due date.</div>`;
+  <div class="hint">Tap a line to change it. Bills can also have a bill date and due date.</div>`;
 }
 
 function vMore(){
@@ -635,9 +645,9 @@ function budgetForm(b){
   const isNew=!b; b=b||{name:'',amount:'',cat:'Other',day:'',billDate:'',dueDate:''};
   openSheet(`<h3>${isNew?'Add budget line':'Edit budget line'}</h3>
     <label class="field"><span>Name</span><input id="bName" value="${esc(b.name)}" placeholder="e.g. DEWA electricity bill"></label>
-    <div class="grid2"><label class="field"><span>Amount per month</span><input id="bAmt" inputmode="decimal" value="${b.amount||''}" placeholder="0"></label>
+    <div class="grid2"><label class="field"><span>${b.simple?'Amount spent this month':'Amount per month'}</span><input id="bAmt" inputmode="decimal" value="${b.amount||''}" placeholder="0"></label>
     <label class="field"><span>Category</span><select id="bCat">${CATS.map(c=>`<option ${c===b.cat?'selected':''}>${esc(c)}</option>`).join('')}</select></label></div>
-    <label class="field" style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="bTrack" style="width:auto" ${b.tracker?'checked':''}><span style="margin:0">Spending tracker (no bill dates, e.g. fuel)</span></label>
+    <label class="field" id="bTrackWrap" style="display:flex;align-items:center;gap:10px${b.simple?';display:none':''}"><input type="checkbox" id="bTrack" style="width:auto" ${b.tracker?'checked':''}><span style="margin:0">Spending tracker (no bill dates, e.g. fuel)</span></label>
     <div class="grid2" id="bDates"><label class="field"><span>Bill date</span><input type="date" id="bBill" value="${b.billDate||''}"></label>
     <label class="field"><span>Due date</span><input type="date" id="bDue" value="${b.dueDate||''}"></label></div>
     ${b.tracker&&!isNew?entriesSlides(b.cat)+histHtml(b.cat):''}
@@ -650,7 +660,7 @@ function budgetForm(b){
       if(b.paid){ b.amount=+b.prevAmount||b.amount||0; b.paid=false; delete b.prevAmount; toast('Marked unpaid'); }
       else { b.prevAmount=+b.amount||0; b.amount=0; b.paid=true; toast('Marked as paid'); }
       save(); closeSheet(); render(); };
-    const tg=()=>{ const on=root.querySelector('#bTrack').checked; root.querySelector('#bPaidWrap').style.display=on?'none':''; root.querySelector('#bDates').style.display=on?'none':''; root.querySelector('#bHint').style.display=on?'none':''; root.querySelector('#bDayWrap').style.display=on?'none':''; }; root.querySelector('#bTrack').onchange=tg; tg();
+    const tg=()=>{ const on=b.simple||root.querySelector('#bTrack').checked; root.querySelector('#bPaidWrap').style.display=on?'none':''; root.querySelector('#bDates').style.display=on?'none':''; root.querySelector('#bHint').style.display=on?'none':''; root.querySelector('#bDayWrap').style.display=on?'none':''; }; root.querySelector('#bTrack').onchange=tg; tg();
     let selKey=monthKey(viewMonth);
     const showMonth=k=>{ selKey=k; root.querySelector('#entBox').outerHTML=entriesSlides(b.cat,k); root.querySelectorAll('.hrow').forEach(r=>r.classList.toggle('sel',r.dataset.hist===k)); bindEnts(); };
     // tap an entry to edit it, press and hold to delete it
@@ -674,7 +684,8 @@ function budgetForm(b){
     if(!isNew) root.querySelector('#bDel').onclick=()=>{ S.budgets=S.budgets.filter(x=>x.id!==b.id); save(); closeSheet(); render(); };
     root.querySelector('#bSave').onclick=()=>{
       const name=root.querySelector('#bName').value.trim(); if(!name){toast('Enter a name');return;}
-      const data={name,amount:num(root.querySelector('#bAmt').value),day:dayOrNull(root.querySelector('#bDay').value),tracker:root.querySelector('#bTrack').checked,billDate:root.querySelector('#bBill').value||null,dueDate:root.querySelector('#bDue').value||null,cat:root.querySelector('#bCat').value};
+      const data={name,amount:num(root.querySelector('#bAmt').value),day:dayOrNull(root.querySelector('#bDay').value),tracker:!b.simple&&root.querySelector('#bTrack').checked,billDate:root.querySelector('#bBill').value||null,dueDate:root.querySelector('#bDue').value||null,cat:root.querySelector('#bCat').value};
+      if(b.simple){ data.billDate=data.dueDate=null; data.day=null; }
       data.dueDay=data.dueDate?parseISO(data.dueDate).getDate():null; data.billDay=data.billDate?parseISO(data.billDate).getDate():null;
       if(!isNew&&b.paid&&data.amount>0){ b.paid=false; delete b.prevAmount; }
       if(isNew) S.budgets.push({id:uid(),...data}); else Object.assign(b,data);
@@ -737,7 +748,7 @@ function incomeForm(){
 function downloadIcs(cards, filename, bills=[]){
   const stamp = new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//CardTrack//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
-  cards.concat(bills.filter(b=>b.dueDay).map(b=>({id:b.id,name:b.name,dueDay:b.dueDay,payMode:'bill'}))).filter(c=>c.dueDay).forEach(c=>{
+  cards.concat(bills.filter(b=>b.dueDay&&!b.simple).map(b=>({id:b.id,name:b.name,dueDay:b.dueDay,payMode:'bill'}))).filter(c=>c.dueDay).forEach(c=>{
     const d = nextDue(c); const ds = iso(d).replace(/-/g,''); const de = iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)).replace(/-/g,'');
     lines.push('BEGIN:VEVENT',`UID:cardtrack-${c.id}@local`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${ds}`,`DTEND;VALUE=DATE:${de}`,
       // Days above 28 fall back to the last day of short months
@@ -1061,7 +1072,7 @@ function scanReview(url,pr,target,failed,q,o={}){
         const t={id:uid(),ts:Date.now(),type:'expense',amount,cat:b.cat,cardId,date,note:b.name+(msg?' (from message)':' (scanned)')}; applyTxn(t,1); S.txns.push(t);
         viewMonth=parseISO(date.slice(0,8)+'01'); tab='budget'; toast(`Added ${fmt(amount)} to ${b.name} for ${MONTHS[parseISO(date).getMonth()]}`); focusId='b:'+b.id;
       } else if(kind==='bill'){ const b=S.budgets.find(x=>x.id===id); if(!b) return;
-        b.amount=amount; b.paid=false; delete b.prevAmount; if(bill) b.billDate=bill; if(due) b.dueDate=due;
+        b.amount=amount; b.paid=false; delete b.prevAmount; if(!b.simple){ if(bill) b.billDate=bill; if(due) b.dueDate=due; }
         b.dueDay=b.dueDate?parseISO(b.dueDate).getDate():null; b.billDay=b.billDate?parseISO(b.billDate).getDate():null;
         tab='budget'; toast('Added to '+b.name); focusId='b:'+b.id;
       } else { const c=S.cards.find(x=>x.id===id); if(!c) return;
